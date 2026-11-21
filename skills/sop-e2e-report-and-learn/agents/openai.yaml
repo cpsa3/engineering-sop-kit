@@ -1,0 +1,4 @@
+interface:
+  display_name: "双轨 E2E 门禁与矩阵销账复盘"
+  short_description: "运行全量单测与隔离双轨E2E、对照测试矩阵核销报告、准备PR并沉淀五段式错题本"
+  default_prompt: "使用 $sop-e2e-report-and-learn 运行全量自动化门禁，生成绑定Commit SHA的矩阵核销报告，并在验收后沉淀踩坑经验。"

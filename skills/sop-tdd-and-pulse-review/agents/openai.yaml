@@ -1,0 +1,4 @@
+interface:
+  display_name: "ATDD/TDD 编码与脉冲 Diff 审查"
+  short_description: "对照冻结测试矩阵推进红绿重构编码，并在边界/高危/Pre-PR节点派发零历史Diff审查"
+  default_prompt: "使用 $sop-tdd-and-pulse-review 按计划分支执行ATDD/TDD开发，或在脉冲/Pre-PR检查点完成增量Diff与矩阵双向核对审查。"

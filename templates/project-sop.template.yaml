@@ -1,0 +1,67 @@
+# 项目栈画像配置模板 (.sop-profile.yaml)
+# 用法：复制到新项目根目录并命名为 .sop-profile.yaml，把技术栈差异与 SOP 方法论解耦。
+
+project:
+  name: "my-awesome-service"
+  description: "项目一句话定位"
+  main_branch: "main"
+  feature_branch_pattern: "feature/phase{X}-{slug}"
+
+docs:
+  constitution_file: "CLAUDE.md" # 或 AGENTS.md
+  prd_doc: "docs/design/product/PRD.md"           # 可选上游 L1 PRD
+  architecture_doc: "docs/design/architecture/Arch.md" # 可选上游 L2 架构设计
+  prototype_dir: "docs/assets/prototypes"         # 可选 HTML 原型目录
+  phases_dir: "docs/phases"
+  testing_dir: "docs/testing"
+  guides_dir: "docs/guides"
+  pitfalls_file: "docs/guides/pitfalls-handbook.md"
+  templates_dir: "docs/templates" # 若项目未本地定制模板，Skill 会自动回退到 sop-kit/templates/
+
+stack:
+  backend: "Spring Boot 3 / Go / FastAPI / NestJS"
+  frontend: "Vue 3 / React / Next.js / CLI-only"
+  database: "MySQL 8 / PostgreSQL 16 / SQLite"
+  e2e_framework: "Playwright / Cypress / pytest-playwright"
+
+commands:
+  dev_start: "./scripts/start-dev.sh"            # 禁止手工 source .env 散装启动导致子进程丢变量
+  backend_unit_test: "mvn test"                  # 如 pytest / go test ./...
+  frontend_unit_test: "npm test && npm run build" # 无前端时填 "N/A"
+  e2e_track_a: "./scripts/run-e2e.sh"            # 确定性 Mock + 真全栈 + 隔离库
+  e2e_track_b: "./scripts/run-e2e.sh --live"     # 真实外部模型/网关 Canary 冒烟，无则填 "N/A"
+
+isolation:
+  e2e_database: "app_e2e"
+  e2e_ports: "18080, 15173"
+  protected_files:
+    - ".env"
+    - ".env.*"
+    - "secrets/"
+
+ui_viewports:
+  enabled: true
+  profiles:
+    - name: "mobile"
+      viewport: "390x844"
+      checks: ["zero horizontal overflow", "safe-area bottom", "touch target >= 44px"]
+    - name: "desktop"
+      viewport: "1280x800"
+      checks: ["responsive collapse < 880px", "no header wrap"]
+
+# 项目级可定制 UI/工程禁止与审查守卫清单（fresh-context-diff 与 qa-sdet 会按此处声明核查）
+ui_guardrails:
+  - "异步列表与空态必须互斥守卫（list.length === 0 && !loading）"
+  - "HTML 原型需先继承母版视觉 Token，采用全流程平铺故事板（禁止折叠后续分支屏）"
+  - "多模态录入任务详情需完整留存原始媒体回放与转写对照，KV 标签加 nowrap 防挤压"
+  # 按需追加项目专属守卫，例如：
+  # - "禁止使用原生 <select>，统一使用相对定位自定义下拉组件"
+  # - "依赖认证的配置接口必须在 authReady 后调用，禁止挂载抢跑"
+
+pulse_review_thresholds:
+  max_files_between_reviews: 30
+  max_lines_between_reviews: 1500
+  high_risk_domains:
+    - "auth / RBAC / multi-tenant isolation (BOLA)"
+    - "concurrency / async context / idempotency locks"
+    - "cryptography / signatures / payment / external HTTP multipart / bulk import"

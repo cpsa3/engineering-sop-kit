@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+KIT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+python3 - "$KIT_ROOT" <<'PY'
+import json
+import pathlib
+import re
+import sys
+
+kit_root = pathlib.Path(sys.argv[1])
+
+required_manifests = [
+    kit_root / "plugin.json",
+    kit_root / ".claude-plugin" / "plugin.json",
+    kit_root / ".codex-plugin" / "plugin.json",
+    kit_root / ".cursor-plugin" / "plugin.json",
+]
+for mf in required_manifests:
+    if not mf.is_file():
+        raise SystemExit(f"Missing manifest: {mf}")
+    data = json.loads(mf.read_text(encoding="utf-8"))
+    if data.get("name") != "engineering-sop-kit":
+        raise SystemExit(f"Invalid manifest name in {mf}: {data.get('name')}")
+
+required_reviewers = [
+    "prd-challenger.md",
+    "architect.md",
+    "senior-dev.md",
+    "qa-sdet.md",
+    "fresh-context-diff.md",
+]
+for rev in required_reviewers:
+    p = kit_root / "reviewers" / rev
+    if not p.is_file() or not p.read_text(encoding="utf-8").strip():
+        raise SystemExit(f"Missing or empty reviewer checklist: {p}")
+
+required_templates = {
+    "project-sop.template.yaml": ["ui_guardrails", "e2e_track_a", "e2e_track_b"],
+    "prd-mvp.md": ["验证假设", "全屏状态与出口矩阵", "自我质量稽核"],
+    "arch-design.md": ["架构选型决策矩阵", "六层逻辑架构", "SSOT"],
+    "spec-full.md": ["策略装饰器", "物理 Test Vector", "影子模式"],
+    "spec-lite.md": ["动态降级开关清单", "Test Vector", "待拍板事项与回滚策略", "自我质量稽核"],
+    "plan-ledger.md": ["阶段目标与价值背景", "Test Cases", "编译与分阶段验证节点", "阶段完成标准"],
+    "testing-matrix.md": ["Given-When-Then", "双向核销记录"],
+    "e2e-report.md": ["390×844", "零横向溢出", "1280×800"],
+    "pitfalls-handbook.md": ["落地日期", "深层根因", "终极防范与进化方案"],
+}
+legacy_leak_terms = ["FIRE_REGULATION", "t_plan_peril", "患处照片", "红包/重复提交"]
+for tpl, keywords in required_templates.items():
+    p = kit_root / "templates" / tpl
+    if not p.is_file():
+        raise SystemExit(f"Missing template: {p}")
+    content = p.read_text(encoding="utf-8")
+    if not content.strip():
+        raise SystemExit(f"Empty template: {p}")
+    for kw in keywords:
+        if kw not in content:
+            raise SystemExit(f"Template {tpl} missing required section/keyword: {kw}")
+    for leak in legacy_leak_terms:
+        if leak in content:
+            raise SystemExit(f"Domain legacy leakage '{leak}' found in generic template {tpl}")
+
+skills_dir = kit_root / "skills"
+skill_dirs = sorted(p for p in skills_dir.iterdir() if p.is_dir())
+if len(skill_dirs) != 6:
+    raise SystemExit(f"Expected 6 modular SOP skills, found {len(skill_dirs)}")
+
+name_pattern = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$")
+
+for skill_dir in skill_dirs:
+    skill_md = skill_dir / "SKILL.md"
+    if not skill_md.is_file():
+        raise SystemExit(f"Missing SKILL.md: {skill_dir}")
+    text = skill_md.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        raise SystemExit(f"Missing YAML frontmatter: {skill_md}")
+    _, fm, body = text.split("---", 2)
+    fields = {}
+    for line in fm.strip().splitlines():
+        if ":" not in line:
+            raise SystemExit(f"Invalid frontmatter line in {skill_md}: {line}")
+        k, v = line.split(":", 1)
+        fields[k.strip()] = v.strip().strip("\"'")
+
+    if set(fields) != {"name", "description"}:
+        raise SystemExit(f"Frontmatter keys must be strictly name+description in {skill_md}: {sorted(fields)}")
+    if fields["name"] != skill_dir.name or not name_pattern.match(fields["name"]):
+        raise SystemExit(f"Invalid skill name in {skill_md}: {fields['name']}")
+    if not fields["description"].startswith("Use when "):
+        raise SystemExit(f"Description must start with 'Use when ': {skill_md}")
+    if len(fields["description"]) < 40 or len(fields["description"]) > 500:
+        raise SystemExit(f"Description length out of bounds (40..500): {skill_md}")
+    if not body.strip():
+        raise SystemExit(f"Empty body in {skill_md}")
+
+    for rel in re.findall(r"`(\.\./\.\./(?:reviewers|templates)/[^`]+)`", body):
+        resolved = (skill_dir / rel).resolve()
+        if not resolved.exists():
+            raise SystemExit(f"Broken relative reference {rel} in {skill_md} -> {resolved}")
+
+    openai_yaml = skill_dir / "agents" / "openai.yaml"
+    if not openai_yaml.is_file():
+        raise SystemExit(f"Missing agents/openai.yaml: {skill_dir}")
+
+# Self-audit: verify no markdown file outside code spans/fences has >= 2 half-width '~' on same line
+for md in sorted(kit_root.rglob("*.md")):
+    in_fence = False
+    for lineno, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+        stripped = line.lstrip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        cleaned = re.sub(r"`[^`]*`", "", line)
+        if cleaned.count("~") >= 2:
+            raise SystemExit(f"GFM double-tilde collision hazard in {md}:{lineno}: {line}")
+
+print(
+    f"Validated engineering-sop-kit: {len(required_manifests)} manifests, "
+    f"{len(skill_dirs)} skills, {len(required_reviewers)} reviewers, "
+    f"{len(required_templates)} templates (legacy-clean, links & Markdown tilde hygiene passed)."
+)
+PY

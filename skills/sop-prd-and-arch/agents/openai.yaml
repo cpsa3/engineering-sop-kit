@@ -1,0 +1,4 @@
+interface:
+  display_name: "L1 PRD 与 L2 架构原型闭环设计"
+  short_description: "0到1立项阶段编制PRD与系统架构/故事板原型，并派发零历史PRD与架构师隔离审阅"
+  default_prompt: "使用 $sop-prd-and-arch 完成 L1 产品方案或 L2 系统架构与故事板原型设计，并通过隔离审阅门禁。"

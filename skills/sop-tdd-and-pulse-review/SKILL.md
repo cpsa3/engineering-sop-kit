@@ -1,0 +1,37 @@
+---
+name: sop-tdd-and-pulse-review
+description: Use when implementing approved tasks on a feature branch or hitting cross-boundary, high-risk, volume, or pre-PR code review checkpoints.
+---
+
+# ATDD/TDD Coding & Adaptive Pulse Diff Review (Steps 5–7)
+
+## Overview
+
+Combines Acceptance Test-Driven Development (against the frozen Testing Matrix) with atomic TDD Red->Green->Refactor commits and milestone-driven fresh-context diff audits that verify both code safety and bidirectional test coverage.
+
+## Branch, Bug-Fix & TDD Discipline
+
+1. **Feature Branch Only**: Branch from `main` using the project's naming rule (e.g., `feature/phaseX-<slug>`). Never commit directly to `main`.
+2. **Read-Only Diagnosis First on Bug Reports**: If a bug, screenshot, or user failure report arrives mid-phase, perform **read-only diagnosis first** (inspect logs, run minimal reproducible API/protocol probes, present root cause) before editing implementation code; then still write the Red test first.
+3. **ATDD + TDD Loop per Task**:
+   - Look up mapped `TC-*` IDs in the frozen Testing Matrix.
+   - **Red**: Write the failing test(s) first and verify failure is caused by missing behavior (not syntax/import errors).
+   - **Green**: Implement minimal clean production code to pass.
+   - **Refactor**: Remove duplication while keeping tests green.
+   - Commit atomically and update the Plan ledger (`✅ 已完成`, Commit SHA) and Testing Matrix (`对应实现位置`).
+4. **Dev Server Hygiene**: Always launch local dev stacks via `.sop-profile.yaml` `commands.dev_start` (e.g., `set -a && source .env`); never start ad-hoc backend processes missing exported env vars.
+
+## Adaptive Pulse Review Gate (Steps 6–7)
+
+Do NOT stop for heavy review after trivial single tasks, EXCEPT automatically dispatch a **zero-history read-only isolated reviewer** immediately after committing whenever ANY of these 4 triggers hit:
+
+1. **Boundary Switch**: Backend/engine contract tasks finish before starting frontend/consumer tasks.
+2. **High-Risk Domain**: Changes touch auth, RBAC, multi-tenant isolation (BOLA), concurrency/async context, idempotency locks, crypto/signing, external HTTP/multipart serialization, or bulk file imports.
+3. **Volume Cap**: More than approximately 30 files or 1500 lines changed since the last reviewed commit SHA.
+4. **Mandatory Pre-PR Closure**: All tasks are complete and unit tests pass, right before entering full E2E verification (`sop-e2e-report-and-learn`).
+
+### Reviewer Payload & Fix Loop
+
+- Feed the isolated subagent ONLY: project rules + `.sop-profile.yaml` (including `ui_guardrails`) + Phase Spec + frozen Testing Matrix + `git diff <last_reviewed_sha>..HEAD` + `../../reviewers/fresh-context-diff.md`. Never pass coding/debugging chat history.
+- Require the reviewer to run the **Matrix P0/P1 Bidirectional Check** (proving pre-agreed assertions were actually implemented and not silently weakened).
+- Clear every P0 and P1 issue with regression tests (1 fix+recheck round max; advance `<last_reviewed_sha>` only on `PASS`).

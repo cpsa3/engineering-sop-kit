@@ -1,0 +1,4 @@
+interface:
+  display_name: "计划台账与左移测试矩阵双路审阅"
+  short_description: "同步产出TDD计划台账与分层测试用例矩阵，并并行派发资深研发与QA专家隔离审阅"
+  default_prompt: "使用 $sop-plan-and-qa-matrix 依据已确认Spec产出实现计划与测试用例矩阵，并完成双视角并行隔离审阅。"
