@@ -62,6 +62,13 @@ for tpl, keywords in required_templates.items():
         if leak in content:
             raise SystemExit(f"Domain legacy leakage '{leak}' found in generic template {tpl}")
 
+spec_banned_phrases = ["新增与改动文件清单", "物理变更清单", "目标文件路径"]
+for spec_tpl in ("spec-lite.md", "spec-full.md"):
+    spec_text = (kit_root / "templates" / spec_tpl).read_text(encoding="utf-8")
+    for phrase in spec_banned_phrases:
+        if phrase in spec_text:
+            raise SystemExit(f"L3/L4 boundary violation: '{phrase}' must live in Plan, not {spec_tpl}")
+
 skills_dir = kit_root / "skills"
 skill_dirs = sorted(p for p in skills_dir.iterdir() if p.is_dir())
 if len(skill_dirs) != 6:

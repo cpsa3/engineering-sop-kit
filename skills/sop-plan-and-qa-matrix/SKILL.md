@@ -14,7 +14,8 @@ Prevents after-the-fact "code-driven test writing" by freezing BOTH the TDD exec
 1. **Draft Plan + Execution Ledger (Merged Single Artifact)**:
    - Use project `docs/templates/` if present, otherwise `../../templates/plan-ledger.md`.
    - Save to `<phases_dir>/<phase-dir>/YYYY-MM-DD-PhaseX-功能实现计划.md`.
-   - Merge task breakdown (`Files` / `Step` / `Test Cases` / `Commit`), live status table (`⬜ 待办` / `🔄 进行中` / `✅ 已完成` + Commit SHA + `TC-ID` mapping), compile checkpoints, and Exit Checklist into one file—never maintain separate duplicate trackers.
+   - Merge task breakdown (`Files` / `Implementation Guardrails` / `Step` / `Test Cases` / `Commit`), live status table (`⬜ 待办` / `🔄 进行中` / `✅ 已完成` + Commit SHA + `TC-ID` mapping), compile checkpoints, and Exit Checklist into one file—never maintain separate duplicate trackers.
+   - `Plan` is the **sole owner** of physical file paths (`Create / Modify / Test`) and framework/runtime coding traps—do not duplicate physical file tables back into the upstream L3 Spec.
 2. **Draft Shift-Left Testing Matrix (`ATDD` + Testing Pyramid)**:
    - Use project `docs/templates/` if present, otherwise `../../templates/testing-matrix.md`.
    - Save to `<testing_dir>/YYYY-MM-DD-PhaseX-测试用例矩阵.md`.
@@ -27,7 +28,7 @@ Prevents after-the-fact "code-driven test writing" by freezing BOTH the TDD exec
      1. **4a · Senior Dev / TDD Reviewer**: feed project rules + `.sop-profile.yaml` + Spec + Plan + target source tree + `../../reviewers/senior-dev.md`.
      2. **4b · QA / SDET Reviewer**: feed project rules + `.sop-profile.yaml` + Spec + Testing Matrix + `../../reviewers/qa-sdet.md`.
 5. **Resolve P0/P1 Findings & Obtain User Sign-Off**:
-   - Patch missed symbol paths, framework traps, shallow assertions, or missing degradation/auth/protocol test cases (1 round max).
+   - Patch missed symbol paths, framework traps, shallow assertions, or missing degradation/auth/protocol test cases (1 round max). Keep code-level paths and framework traps strictly inside `Plan`; only touch upstream `Spec` if DB schema, API payloads, or business rules changed.
    - Report the frozen Plan, Testing Matrix, and both review summaries to the user.
    - **HARD STOP**: Wait for explicit confirmation before opening the feature branch or editing source code.
 

@@ -39,6 +39,8 @@
 * **涉及文件（Files）**：
   * Create / Modify: `{exact_file_path}`
   * Test: `{exact_test_path}`
+* **框架与实现避坑约束（Implementation Guardrails）**：
+  * {记录事务隔离、框架生命周期（如 Servlet Filter vs MVC 异常拦截、Spring Bean 注入排序）、序列化/TypeHandler、前端路由时序与防 N+1 等代码级落地约束}
 * **TDD 施工步骤（Step）**：
   1. **Red**：先编写失败断言，运行单测确认因功能缺失失败（而非编译/语法错误）。
   2. **Green**：编写满足契约的最小实现使测试通过。

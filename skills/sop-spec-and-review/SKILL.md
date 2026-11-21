@@ -21,7 +21,8 @@ Freezes phase scope, architecture boundaries, executable schemas, exact API/DTO 
 3. **Draft the Phase Spec**:
    - Check the target project's local `docs/templates/` first; if absent, load `../../templates/spec-lite.md` or `../../templates/spec-full.md` (via resolved realpath).
    - Save to `<phases_dir>/<phase-dir>/YYYY-MM-DD-PhaseX-<name>技术方案.md`.
-   - Must freeze: **In/Out-of-Scope**, **file change tree**, **executable DDL compatible with test DBs**, **SSOT enums**, **API DTOs & Test Vectors**, **dynamic fallback switches**, **4-layer degradation & rollback**, and **test/mock/fixture hooks**.
+   - Must freeze **What & Contracts ONLY**: **In/Out-of-Scope**, **logical module boundaries** (no physical `.java`/`.vue` file lists), **executable DDL compatible with test DBs**, **SSOT enums**, **domain/scoring/KPI formulas**, **API DTOs & Test Vectors**, **dynamic fallback switches**, **4-layer degradation & rollback**, and **test/mock/fixture hooks**.
+   - Keep physical file paths, Task breakdowns, and framework-level coding workarounds (`@Order`, Filter exception wiring, `REPEATABLE READ`, router/interceptor internals) strictly out of Spec—they belong exclusively to `Plan` (`sop-plan-and-qa-matrix`).
 4. **Markdown & Mermaid Self-Audit (Before Submitting for Review)**:
    - Replace multiple half-width `~` inside the same paragraph/table row with full-width `～` so GFM does not render strikethrough spans.
    - Wrap Mermaid node labels containing `()`, `/`, or spaces in double quotes `"..."`.
@@ -38,4 +39,5 @@ Freezes phase scope, architecture boundaries, executable schemas, exact API/DTO 
 
 - Letting the same conversation context "review its own spec" (confirmation bias).
 - Leaving DDL unverified against in-memory/test databases or omitting dynamic fallback switches / Test Vectors for external auth/signing APIs.
+- Polluting the L3 Spec with physical file-change tables or framework coding internals (`Plan` domain) instead of keeping Spec focused on architecture boundaries, domain rules, schema, and API contracts.
 - Shipping unquoted Mermaid parentheses or half-width `~` numeric ranges in Markdown tables.
