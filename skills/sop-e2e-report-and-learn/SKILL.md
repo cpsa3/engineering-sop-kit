@@ -3,11 +3,11 @@ name: sop-e2e-report-and-learn
 description: Use when code implementation and diff reviews are complete and full-stack automated verification, release QA sign-off reports, PR preparation, or pitfall postmortems are needed.
 ---
 
-# Dual-Track E2E Gate, Matrix Sign-Off & Pitfall Capture (Steps 8–10)
+# Dual-Track E2E Gate, Visual Sanity Check & Pre-PR Wrap-Up (Steps 8–10)
 
 ## Overview
 
-Verifies the complete branch against isolated databases and dual AI/third-party tracks, reconciles 100% of frozen Testing Matrix items into a commit-bound verification report, prepares PR merge cleanly, and institutionalizes every bug pattern into the two-tier pitfall catalog.
+Verifies the complete branch against isolated databases and dual AI/third-party tracks (plus local UI screenshot inspection when UI changed), completes all wrap-up artifacts bound to the final Code/Test Baseline SHA **before** opening the PR (reconciled Testing Matrix report, `README.md` sync, and high-signal git-log pitfall capture), and ensures zero code drift before merge.
 
 ## Step 8: Automated Verification Gates
 
@@ -16,18 +16,22 @@ Read commands from `.sop-profile.yaml` (or `CLAUDE.md`/`README.md`) and run ALL 
 1. **Unit & Build Gates**: Run `backend_unit_test` and `frontend_unit_test`. Zero failures or skipped/relaxed assertions allowed.
 2. **Track A · Deterministic Full-Stack E2E**: Execute against the isolated E2E database and isolated ports (never dev/prod DBs). When UI applies, enforce `390×844` mobile zero-overflow (`scrollWidth <= innerWidth`), `1280×800` / `<880px` desktop collapse, zero console errors, and zero unexpected 404/500 responses.
 3. **Track B · Live Canary / Real Protocol Probe (Mandatory on External Protocol Changes)**: Track A mock passing does NOT guarantee compatibility with real external HTTP headers, multipart boundaries, or schema changes. Whenever the phase touched external LLM/ASR/payment/OSS client code or model versions, execute `e2e_track_b` (or a minimal real endpoint probe) and inspect server logs before claiming pass.
+4. **Local UI Visual Sanity Check (When UI Changed)**: Keep test runner screenshots enabled in gitignored local report directories; visually inspect key mobile/desktop/narrow screenshots after E2E passes to catch compositor ghosting, text clipping, or broken CSS tokens that DOM geometry math misses. Commit PNGs into repo docs ONLY on major UI milestones or explicit user request to prevent Git binary bloat.
 
-## Step 9: Matrix Reconciliation & Verification Report
+## Step 9: Pre-PR Wrap-Up (Report, High-Signal Pitfalls & README Sync)
 
-- Use local `docs/templates/` if present, otherwise `../../templates/e2e-report.md`.
-- Save to `<testing_dir>/YYYY-MM-DD-PhaseX-端到端UI自动化验证报告.md`.
-- Bind the exact final **Commit SHA** on every pass row.
-- **Zero-Hiding Rule**: Cross-check every `TC-*` from the frozen Testing Matrix into the report table (`✅ 通过` / `⬜ 真机人工待验` / `❌ 阻塞`). Never delete planned test cases to make coverage look 100%.
+Complete ALL wrap-up docs in one clean `docs(...)` commit **before** entering Step 10 to open a PR:
 
-## Step 10: PR Preparation & Two-Tier Pitfall Learning
+1. **Matrix Reconciliation & Verification Report (`Code/Test Baseline SHA`)**:
+   - Use local `docs/templates/` if present, otherwise `../../templates/e2e-report.md`.
+   - Save to `<testing_dir>/YYYY-MM-DD-PhaseX-端到端UI自动化验证报告.md`.
+   - Bind the **final Code/Test Baseline Commit SHA** on every pass row (subsequent pure `docs(...)` wrap-up commits do not trigger a SHA-chasing loop).
+   - **Zero-Hiding Rule**: Cross-check every `TC-*` from the frozen Testing Matrix into the report table (`✅ 通过` / `⬜ 真机人工待验` / `❌ 阻塞`). Never delete planned test cases to make coverage look 100%.
+2. **Git-Log Pitfall Review (No Filler, Code First)**:
+   - Scan `git log` fix commits on the branch before opening PR (no separate scratchpad section needed)—skip trivial typos and only capture reusable, non-obvious traps.
+   - Lock machine-testable checks into automated tests first (so code enforces them forever without bloating prompt rules), append a structured 5-part entry (`落地日期` / `故障类型` / `问题现象` / `深层根因` / `终极防范与进化方案`) using `../../templates/pitfalls-handbook.md` to `<pitfalls_file>`, and add a 1-line guardrail to `CLAUDE.md`/`AGENTS.md` ONLY when automated tests cannot enforce it.
+3. **README Sync**: Update project `README.md` (index links, diagrams, commands, changelog) and land one clean `docs(...)` wrap-up commit.
 
-1. **Clean Workspace & PR**: Verify protected files (`.env`, secrets) are untouched and working tree is clean. Open PR into `main`—**never run local `git merge` into `main`** unless explicitly permitted by repo policy.
-2. **Two-Tier Pitfall Capture**: If significant bugs or misjudgments surfaced during development, E2E, or review:
-   - Append a structured 5-part entry (`落地日期` / `故障类型` / `问题现象` / `深层根因` / `终极防范与进化方案`) using `../../templates/pitfalls-handbook.md` to `<pitfalls_file>`.
-   - Distill only high-signal 1-line guardrails into `CLAUDE.md` / `AGENTS.md` to prevent top-level rule bloat.
-   - Update project `README.md` (index links, diagrams, commands, changelog).
+## Step 10: Clean Gate & Open PR
+
+Verify protected files (`.env`, secrets) are untouched, working tree is clean, and `git diff <Code_SHA>..HEAD` contains zero unverified production/test code drift; then push branch and open PR into `main`—**never run local `git merge` into `main`** unless explicitly permitted by repo policy.

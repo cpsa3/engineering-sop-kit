@@ -21,9 +21,9 @@ flowchart LR
     G2A -->|"并行汇合 + 用户确认"| S3["5. 分支 ATDD/TDD\n红绿重构编码"]
     G2B -->|"并行汇合 + 用户确认"| S3
     S3 -->|"边界 / 高危 / 30文件 / Pre-PR"| G3{"6. 隔离 Diff 审查\n＋ 矩阵覆盖核对"}
-    G3 -->|"7. 缺陷清零"| S4["8. 全量单测 +\n双轨隔离 E2E / Live"]
-    S4 --> S5["9. 矩阵逐条核销\n＋ SHA 验证报告"]
-    S5 --> S6["10. PR 合入 main\n＋ 5 段式错题复盘"]
+    G3 -->|"7. 缺陷清零"| S4["8. 全量单测 + 双轨 E2E\n(UI 改动看本地截图)"]
+    S4 --> S5["9. 报告(Code SHA) + README\n＋ git log 宁缺毋滥复盘"]
+    S5 --> S6["10. 洁净门禁复核\n＋ 发起 PR 合入 main"]
 ```
 
 ---
@@ -44,7 +44,7 @@ engineering-sop-kit/
 │   ├── sop-spec-and-review/        # Step 1～2：L3 阶段 Spec (Lite/Full 双档) 与架构隔离审阅
 │   ├── sop-plan-and-qa-matrix/     # Step 3～4：计划台账合一＋左移测试矩阵＋研发/QA 双路并发审阅
 │   ├── sop-tdd-and-pulse-review/   # Step 5～7：ATDD/TDD 编码与脉冲/Pre-PR Diff 审查
-│   └── sop-e2e-report-and-learn/   # Step 8～10：双轨 E2E、矩阵销账报告与错题沉淀
+│   └── sop-e2e-report-and-learn/   # Step 8～10：双轨 E2E/看图、PR 前报告/README/错题收口与 PR
 ├── reviewers/                      # 5 位零历史隔离审阅专家检查清单
 │   ├── prd-challenger.md           # L1 产品不脑补、全屏无漏、隐含假设、奥卡姆防伪需求
 │   ├── architect.md                # 双模式：Mode A (L2 全局架构) / Mode B (L3 阶段施工)

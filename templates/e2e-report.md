@@ -1,6 +1,6 @@
 # Phase X · {阶段/特性名称} 端到端 UI 自动化验证报告
 
-> **被测分支 / 精确基线 Commit**：`feature/phaseX-{slug}` @ `<SHA>`  
+> **被测分支 / 代码基准 Commit**：`feature/phaseX-{slug}` @ `<Code_Baseline_SHA>`（绑定最后一次生产/测试代码提交 SHA，后续纯文档封版提交无需回改追尾）  
 > **关联测试用例矩阵**：[`YYYY-MM-DD-PhaseX-测试用例矩阵.md`](./YYYY-MM-DD-PhaseX-测试用例矩阵.md)  
 > **验证日期**：YYYY-MM-DD  
 > **测试库隔离校验**：独立测试库 `{e2e_database}` 执行前重置、执行后销毁（确认开发/演示库零污染）  
@@ -8,21 +8,21 @@
 
 ---
 
-## 一、自动化门禁实测清单（须绑定最终 Commit SHA）
+## 一、自动化门禁实测清单（须绑定最终代码/测试 Commit SHA）
 
 | 门禁层 | 执行命令 | 对应 Commit SHA | 用例数 / 耗时 | 实测结论 |
 |---|---|---|---|---|
-| **后端单测门禁** | `{backend_unit_test}` | `<SHA>` | `{N}` 项 / `{T}s` | ✅ / ❌ |
-| **前端单测与构建** | `{frontend_unit_test}` | `<SHA>` | `{N}` 文件 `{M}` 断言 | ✅ / ❌ |
-| **Track A · 隔离 E2E 回归** | `{e2e_track_a}` | `<SHA>` | `{N}` 用例 / `{T}s` | ✅ / ❌ |
-| **Track B · Live Canary 冒烟** | `{e2e_track_b}` | `<SHA>` | `{N}` 用例 | ✅ / ⬜ 本次不涉及 |
+| **后端单测门禁** | `{backend_unit_test}` | `<Code_Baseline_SHA>` | `{N}` 项 / `{T}s` | ✅ / ❌ |
+| **前端单测与构建** | `{frontend_unit_test}` | `<Code_Baseline_SHA>` | `{N}` 文件 `{M}` 断言 | ✅ / ❌ |
+| **Track A · 隔离 E2E 回归** | `{e2e_track_a}` | `<Code_Baseline_SHA>` | `{N}` 用例 / `{T}s` | ✅ / ❌ |
+| **Track B · Live Canary 冒烟** | `{e2e_track_b}` | `<Code_Baseline_SHA>` | `{N}` 用例 | ✅ / ⬜ 本次不涉及 |
 
 ---
 
 ## 二、覆盖率矩阵核销（与前置《测试用例矩阵》100% 销账）
 
 > **强制铁律**：
-> * 若含 UI 视图（`.sop-profile.yaml` 中 `ui_viewports.enabled = true`），**移动端必须锁定 `390×844`（零横向溢出 `scrollWidth <= innerWidth` ＋ 底部安全区）**，**桌面端必须校验 `1280×800` 与 `<880px` 响应式折叠**，且全程 **0 控制台报错、0 未预期 404/500**；无 UI 项目将视口列标为 `—`。
+> * 若含 UI 视图（`.sop-profile.yaml` 中 `ui_viewports.enabled = true`），**移动端必须锁定 `390×844`（零横向溢出 `scrollWidth <= innerWidth` ＋ 底部安全区）**，**桌面端必须校验 `1280×800` 与 `<880px` 响应式折叠**，且全程 **0 控制台报错、0 未预期 404/500**；同时抽检本地测试报告截图确认画面无残影/遮挡；无 UI 项目将视口列标为 `—`。
 > * 前置冻结矩阵中的全部 `P0/P1` 编号必须在下表逐条出现；严禁事后删减用例以伪装 100% 覆盖。
 
 | 矩阵 TC-ID | 优先级 | 场景说明 | 移动端 `390×844` | 桌面端 `1280×800` / `<880px` | 实际验证手段（E2E / 单测 / Live / 人工真机） | 核销状态与耗时 |
@@ -44,4 +44,4 @@
 ## 四、测试边界与未测缺口声明（禁止隐瞒）
 
 1. {写明本次由 Mock AI / 虚拟设备替代的链路与需真机抽检的具体项}
-2. **报告附件索引**：Playwright Trace / HTML 报告路径与关键截图目录。
+2. **报告附件索引**：Playwright Trace / HTML 报告路径；日常截图保留在已入 `.gitignore` 的本地报告目录供视觉目检（零 Git 膨胀），仅 UI 大改版或按需配图时归档精选截图目录。

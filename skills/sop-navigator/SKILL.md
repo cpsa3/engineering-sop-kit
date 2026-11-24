@@ -26,7 +26,7 @@ Unified facade for the complete L1-to-Release AI software engineering closed-loo
 5. ATDD/TDD Coding ─▶ 6. Pulse/Pre-PR Diff Review ─▶ 7. Fix Loop
    │
    ▼
-8. Unit Tests + Dual-Track E2E ─▶ 9. Matrix Sign-Off Report ─▶ 10. PR + Learn
+8. Unit Tests + Dual E2E (+ UI Check) ─▶ 9. Report(Code SHA) + Pitfalls + README ─▶ 10. Clean Gate & PR
 ```
 
 ## Quick Setup for New Repositories
@@ -43,7 +43,7 @@ Unified facade for the complete L1-to-Release AI software engineering closed-loo
 | L1/L2 ready (Fast-Track Phase 2+); phase Spec/API/DDL not frozen | `sop-spec-and-review` | `spec-lite` or `spec-full` chosen + `architect (Mode B)` review + **explicit user approval** |
 | Spec approved; Plan+Ledger or Testing Matrix missing | `sop-plan-and-qa-matrix` | Parallel Dev + QA isolated reviews + **explicit user approval** |
 | Plan & Matrix approved; coding on feature branch | `sop-tdd-and-pulse-review` | Red->Green->Refactor + Pre-PR `PASS` + matrix P0/P1 check |
-| Code complete & reviewed; ready for E2E / release / postmortem | `sop-e2e-report-and-learn` | Full tests + E2E + Matrix reconciliation report bound to SHA |
+| Code complete & reviewed; ready for E2E / release / postmortem | `sop-e2e-report-and-learn` | Full tests + E2E (+ UI check) + Pre-PR report/README/pitfalls bound to Code SHA |
 
 ## Non-Negotiable Guardrails
 
