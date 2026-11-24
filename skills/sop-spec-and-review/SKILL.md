@@ -25,7 +25,7 @@ Freezes phase scope, architecture boundaries, executable schemas, exact API/DTO 
    - Keep physical file paths, Task breakdowns, and framework-level coding workarounds (`@Order`, Filter exception wiring, `REPEATABLE READ`, router/interceptor internals) strictly out of Spec—they belong exclusively to `Plan` (`sop-plan-and-qa-matrix`).
 4. **Markdown & Mermaid Self-Audit (Before Submitting for Review)**:
    - Replace multiple half-width `~` inside the same paragraph/table row with full-width `～` so GFM does not render strikethrough spans.
-   - Wrap Mermaid node labels containing `()`, `/`, or spaces in double quotes `"..."`.
+   - Wrap Mermaid node labels containing `()`, `/`, or spaces in double quotes `"..."`; in ER diagrams never place `}` on the left side of relationship lines and write attributes strictly as `<type> <name> [<key>]`.
    - Clear all `{...}` template placeholders and ensure no sections were folded with ellipses (`...`).
 5. **Dispatch Isolated Architect Review (Mode B · 1 Round Cap)**:
    - Spawn a **read-only subagent with zero prior drafting conversation history** using the runtime's native subagent mechanism.

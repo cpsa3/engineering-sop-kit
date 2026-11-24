@@ -35,6 +35,8 @@ Unified facade for the complete L1-to-Release AI software engineering closed-loo
 2. Inspect `.sop-profile.yaml` and optional project `AGENTS.md` (plus `CLAUDE.md` if present).
 3. Initialize `.sop-profile.yaml` from `../../templates/project-sop.template.yaml` so stack commands, `e2e_database`, and `ui_guardrails` are explicit. Keep project `docs/templates/` optional (**per-file local-first override**: use local file when present, automatically fall back to `../../templates/` when absent—never bulk-copy unmodified kit templates).
 4. If no project constitution exists, create a thin root `AGENTS.md` (`30～50` lines containing **ONLY** project build/test commands + domain/UI non-negotiables—zero duplicated generic SOP text) plus a 1-line `CLAUDE.md` containing `@AGENTS.md` so Antigravity, Claude Code, Codex, and Cursor read one single source of truth.
+5. Adopt the unified `docs/` layering & `YYYY-MM-DD-中文名.md` naming taxonomy (project custom templates in `docs/templates/` omit the date prefix):
+   - `docs/design/` (`product/`, `architecture/`, `ai/`, `integration/`), `docs/phases/`, `docs/testing/`, `docs/guides/`, `docs/reports/`, `docs/assets/` (`prototypes/`, `screenshots/`), `docs/data/`, `docs/templates/`.
 
 ## Phase Routing Table
 

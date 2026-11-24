@@ -12,14 +12,15 @@ Combines Acceptance Test-Driven Development (against the frozen Testing Matrix) 
 ## Branch, Bug-Fix & TDD Discipline
 
 1. **Feature Branch Only**: Branch from `main` using the project's naming rule (e.g., `feature/phaseX-<slug>`). Never commit directly to `main`.
-2. **Read-Only Diagnosis First on Bug Reports**: If a bug, screenshot, or user failure report arrives mid-phase, perform **read-only diagnosis first** (check `<pitfalls_file>` if present for known root causes, inspect logs, run minimal reproducible API/protocol probes, present root cause) before editing implementation code; then still write the Red test first.
-3. **ATDD + TDD Loop per Task**:
+2. **Read-Only Diagnosis First & User-Concept Communication**: If a bug, screenshot, or user failure report arrives mid-phase, perform **read-only diagnosis first** (check `<pitfalls_file>` if present for known root causes, inspect logs, run minimal reproducible API/protocol probes, explain root causes using user-facing UI/business concepts rather than internal library coordinates or debug noise) before editing implementation code; then still write the Red test first.
+3. **ATDD + TDD Loop per Task (Zero Mock Abuse / Zero Untested Fallback)**:
    - Look up mapped `TC-*` IDs in the frozen Testing Matrix.
-   - **Red**: Write the failing test(s) first and verify failure is caused by missing behavior (not syntax/import errors).
+   - **Red**: Write the failing test(s) first and verify failure is caused by missing behavior (not syntax/import errors). One test verifies **one behavior**, preferring real objects (mock only when strictly necessary) across normal, boundary, and error paths.
    - **Green**: Implement minimal clean production code to pass.
    - **Refactor**: Remove duplication while keeping tests green.
+   - **Strictly Forbidden**: Writing implementation before tests, claiming "I tested it manually" in place of automated assertions, or leaving untested fallback dead code.
    - Commit atomically and update the Plan ledger (`✅ 已完成`, Commit SHA) and Testing Matrix (`对应实现位置`).
-4. **Dev Server Hygiene**: Always launch local dev stacks via `.sop-profile.yaml` `commands.dev_start` (e.g., `set -a && source .env`); never start ad-hoc backend processes missing exported env vars.
+4. **Dev Server & File-Safety Hygiene**: Always launch local dev stacks via `.sop-profile.yaml` `commands.dev_start` (`set -a` loading `.env`, restart after `.env` edits); before overwriting or deleting any file, inspect its existence/content with an absolute path and back up credentials/configs (`cp .env .env.bak.$(date +%Y%m%d-%H%M%S)`); always use absolute paths across directories instead of assuming shell `cwd`.
 
 ## Adaptive Pulse Review Gate (Steps 6–7)
 

@@ -32,8 +32,8 @@ Complete ALL wrap-up docs in one clean `docs(...)` commit **before** entering St
    - If `<pitfalls_file>` does not exist yet when a reusable pitfall warrants recording, initialize it automatically using local `<templates_dir>` override if present, otherwise `../../templates/pitfalls-handbook.md`.
    - Lock machine-testable checks into automated tests first (so code enforces them forever without bloating prompt rules), append a structured 5-part entry (`落地日期` / `故障类型` / `问题现象` / `深层根因` / `终极防范与进化方案`) to `<pitfalls_file>`, and add a 1-line project guardrail to root `AGENTS.md` (or `ui_guardrails` in `.sop-profile.yaml`) ONLY when automated tests cannot enforce it.
    - **Upstream General Traps**: If a captured pitfall is framework/tooling-wide across projects (not domain-specific), note it to the user as a candidate to upstream into `engineering-sop-kit`.
-3. **README Sync**: Update project `README.md` (index links, diagrams, commands, changelog) and land one clean `docs(...)` wrap-up commit.
+3. **README Sync**: Update project `README.md` (architecture diagram, ER diagram, API checklist, env vars & changelog) and land one clean `docs(...)` wrap-up commit.
 
 ## Step 10: Clean Gate & Open PR
 
-Verify protected files (`.env`, secrets) are untouched, working tree is clean, and `git diff <Code_SHA>..HEAD` contains zero unverified production/test code drift; then push branch and open PR into `main`—**never run local `git merge` into `main`** unless explicitly permitted by repo policy.
+Verify protected files (`.env`, secrets) are untouched, working tree is clean, and `git diff <Code_SHA>..HEAD` contains zero unverified production/test code drift; then push branch and open PR into `main` (write GitHub PR titles and descriptions in Chinese by default when creating/drafting PRs)—**never run local `git merge` into `main`** unless explicitly permitted by repo policy.
