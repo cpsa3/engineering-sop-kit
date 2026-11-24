@@ -78,7 +78,7 @@ engineering-sop-kit/
 
 ### 2. 推荐挂载方式
 ```bash
-# 默认方式（推荐）：同时挂载 6 个 Skill + Antigravity 常驻路由插件 + Claude Code 全局 @AGENTS.md 引用
+# 默认方式（推荐）：同时挂载 6 个 Skill + Antigravity 常驻路由插件 + Claude Code 全局内联受控块
 ./scripts/install-links.sh --tool all --mode both
 
 # 若只需挂载被动按需触发的 6 个 Skill（不激活全局常驻路由）

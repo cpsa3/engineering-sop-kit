@@ -16,7 +16,7 @@ Usage: install-links.sh [options]
 
 Options:
   --tool <antigravity|claude|codex|cursor|all>  Target AI coding tool(s) (default: all)
-  --mode <skills|plugin|both>                   Install mode (default: both — cross-tool skills + AGY plugin + Claude global @import)
+  --mode <skills|plugin|both>                   Install mode (default: both — cross-tool skills + AGY plugin + Claude global inline block)
   --dry-run                                     Print planned operations without modifying disk
   --force                                       Replace existing symlinks pointing elsewhere
   -h, --help                                    Show this help message
@@ -25,7 +25,7 @@ Notes:
   * '--mode skills' links open-standard SKILL.md directories to all 4 tools.
   * '--mode both' (default) also enables global always-on SOP routing:
       - Antigravity: links plugin directory under ~/.gemini/config/plugins/
-      - Claude Code: ensures ~/.claude/CLAUDE.md imports @<kit_root>/rules/AGENTS.md (backs up existing non-empty file)
+      - Claude Code: syncs <!-- BEGIN engineering-sop-kit --> inline rules block in ~/.claude/CLAUDE.md (backs up custom rules)
   * Test/use whole plugin directory explicitly in Claude Code via:
       claude --plugin-dir "<kit_root>"
 EOF
@@ -119,40 +119,71 @@ install_skills_to() {
   done
 }
 
-ensure_claude_global_import() {
+sync_claude_global_block() {
   local target="$1"
-  local import_line="@${KIT_ROOT}/rules/AGENTS.md"
-  local parent
-  parent="$(dirname "$target")"
+  local rules_src="$KIT_ROOT/rules/AGENTS.md"
+  local status
+  status=$(python3 - "$rules_src" "$target" "$KIT_ROOT" "$DRY_RUN" <<'PY'
+import datetime, pathlib, re, shutil, sys
 
-  if [[ -f "$target" ]] && grep -Fqx "$import_line" "$target"; then
-    echo "ok(same): $target imports $import_line"
-    SKIPPED=$((SKIPPED + 1))
-    return 0
-  fi
+rules_src = pathlib.Path(sys.argv[1])
+target = pathlib.Path(sys.argv[2])
+kit_root = sys.argv[3]
+dry_run = sys.argv[4] == "true"
 
-  if [[ "$DRY_RUN" == "true" ]]; then
-    if [[ -s "$target" ]]; then
-      echo "[dry-run] backup $target and append $import_line"
-    else
-      echo "[dry-run] write $import_line -> $target"
-    fi
+raw = rules_src.read_text(encoding="utf-8")
+if raw.startswith("---\n"):
+    parts = raw.split("---\n", 2)
+    body = parts[2].lstrip("\n") if len(parts) == 3 else raw
+else:
+    body = raw
+body = body.strip()
+
+begin_marker = "<!-- BEGIN engineering-sop-kit -->"
+end_marker = "<!-- END engineering-sop-kit -->"
+managed_block = f"{begin_marker}\n{body}\n{end_marker}"
+legacy_import = f"@{kit_root}/rules/AGENTS.md"
+
+old_text = target.read_text(encoding="utf-8") if target.exists() else ""
+cleaned_lines = [line for line in old_text.splitlines() if line.strip() != legacy_import]
+cleaned = "\n".join(cleaned_lines)
+
+pattern = re.compile(re.escape(begin_marker) + r".*?" + re.escape(end_marker), re.DOTALL)
+if pattern.search(cleaned):
+    new_text = pattern.sub(lambda _m: managed_block, cleaned, count=1).rstrip() + "\n"
+else:
+    stripped = cleaned.strip()
+    new_text = f"{stripped}\n\n{managed_block}\n" if stripped else f"{managed_block}\n"
+
+if new_text == old_text:
+    print(f"ok(same): {target} synced with engineering-sop-kit inline block")
+    print("RESULT=SKIPPED")
+    sys.exit(0)
+
+if dry_run:
+    action = "update" if target.exists() else "create"
+    print(f"[dry-run] {action} {target} with engineering-sop-kit inline block")
+    print("RESULT=LINKED")
+    sys.exit(0)
+
+target.parent.mkdir(parents=True, exist_ok=True)
+custom_without_managed = pattern.sub("", cleaned).strip()
+if target.exists() and custom_without_managed:
+    bak = target.with_name(f"{target.name}.bak.{datetime.datetime.now().strftime('%Y%m%d-%H%M%S')}")
+    shutil.copy2(target, bak)
+    print(f"backup: {target} -> {bak}")
+
+target.write_text(new_text, encoding="utf-8")
+print(f"link(inline): {target} <- {begin_marker}")
+print("RESULT=LINKED")
+PY
+)
+  echo "$status" | grep -v '^RESULT='
+  if echo "$status" | grep -q '^RESULT=LINKED$'; then
     LINKED=$((LINKED + 1))
-    return 0
-  fi
-
-  mkdir -p "$parent"
-  if [[ -s "$target" ]]; then
-    local bak
-    bak="${target}.bak.$(date +%Y%m%d-%H%M%S)"
-    cp "$target" "$bak"
-    echo "backup: $target -> $bak"
-    printf '\n%s\n' "$import_line" >> "$target"
   else
-    printf '%s\n' "$import_line" > "$target"
+    SKIPPED=$((SKIPPED + 1))
   fi
-  echo "link(import): $target <- $import_line"
-  LINKED=$((LINKED + 1))
 }
 
 install_for_tool() {
@@ -173,7 +204,7 @@ install_for_tool() {
         install_skills_to "$claude_base/skills"
       fi
       if [[ "$MODE" == "plugin" || "$MODE" == "both" ]]; then
-        ensure_claude_global_import "$claude_base/CLAUDE.md"
+        sync_claude_global_block "$claude_base/CLAUDE.md"
         echo "note(claude-plugin): Load whole plugin directory optionally via: claude --plugin-dir \"$KIT_ROOT\""
       fi
       ;;
