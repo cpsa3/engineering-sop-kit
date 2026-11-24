@@ -11,7 +11,7 @@ Verifies the complete branch against isolated databases and dual AI/third-party 
 
 ## Step 8: Automated Verification Gates
 
-Read commands from `.sop-profile.yaml` (or `CLAUDE.md`/`README.md`) and run ALL applicable layers **after the final code edit**:
+Read commands from `.sop-profile.yaml` (or `AGENTS.md`/`README.md`) and run ALL applicable layers **after the final code edit**:
 
 1. **Unit & Build Gates**: Run `backend_unit_test` and `frontend_unit_test`. Zero failures or skipped/relaxed assertions allowed.
 2. **Track A · Deterministic Full-Stack E2E**: Execute against the isolated E2E database and isolated ports (never dev/prod DBs). When UI applies, enforce `390×844` mobile zero-overflow (`scrollWidth <= innerWidth`), `1280×800` / `<880px` desktop collapse, zero console errors, and zero unexpected 404/500 responses.
@@ -23,13 +23,15 @@ Read commands from `.sop-profile.yaml` (or `CLAUDE.md`/`README.md`) and run ALL 
 Complete ALL wrap-up docs in one clean `docs(...)` commit **before** entering Step 10 to open a PR:
 
 1. **Matrix Reconciliation & Verification Report (`Code/Test Baseline SHA`)**:
-   - Use local `docs/templates/` if present, otherwise `../../templates/e2e-report.md`.
+   - **Per-File Local-First Template**: Check project `<templates_dir>` (`docs/templates/`) first for `e2e-report.md` (or `端到端UI自动化验证报告模板.md`); if absent, load `../../templates/e2e-report.md`.
    - Save to `<testing_dir>/YYYY-MM-DD-PhaseX-端到端UI自动化验证报告.md`.
    - Bind the **final Code/Test Baseline Commit SHA** on every pass row (subsequent pure `docs(...)` wrap-up commits do not trigger a SHA-chasing loop).
    - **Zero-Hiding Rule**: Cross-check every `TC-*` from the frozen Testing Matrix into the report table (`✅ 通过` / `⬜ 真机人工待验` / `❌ 阻塞`). Never delete planned test cases to make coverage look 100%.
-2. **Git-Log Pitfall Review (No Filler, Code First)**:
+2. **Git-Log Pitfall Review (No Filler, Code First, Auto-Init)**:
    - Scan `git log` fix commits on the branch before opening PR (no separate scratchpad section needed)—skip trivial typos and only capture reusable, non-obvious traps.
-   - Lock machine-testable checks into automated tests first (so code enforces them forever without bloating prompt rules), append a structured 5-part entry (`落地日期` / `故障类型` / `问题现象` / `深层根因` / `终极防范与进化方案`) using `../../templates/pitfalls-handbook.md` to `<pitfalls_file>`, and add a 1-line guardrail to `CLAUDE.md`/`AGENTS.md` ONLY when automated tests cannot enforce it.
+   - If `<pitfalls_file>` does not exist yet when a reusable pitfall warrants recording, initialize it automatically using local `<templates_dir>` override if present, otherwise `../../templates/pitfalls-handbook.md`.
+   - Lock machine-testable checks into automated tests first (so code enforces them forever without bloating prompt rules), append a structured 5-part entry (`落地日期` / `故障类型` / `问题现象` / `深层根因` / `终极防范与进化方案`) to `<pitfalls_file>`, and add a 1-line project guardrail to root `AGENTS.md` (or `ui_guardrails` in `.sop-profile.yaml`) ONLY when automated tests cannot enforce it.
+   - **Upstream General Traps**: If a captured pitfall is framework/tooling-wide across projects (not domain-specific), note it to the user as a candidate to upstream into `engineering-sop-kit`.
 3. **README Sync**: Update project `README.md` (index links, diagrams, commands, changelog) and land one clean `docs(...)` wrap-up commit.
 
 ## Step 10: Clean Gate & Open PR

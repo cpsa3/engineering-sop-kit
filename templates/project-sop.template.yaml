@@ -8,7 +8,7 @@ project:
   feature_branch_pattern: "feature/phase{X}-{slug}"
 
 docs:
-  constitution_file: "CLAUDE.md" # 或 AGENTS.md
+  constitution_file: "AGENTS.md" # 推荐根目录薄版 AGENTS.md（配 1 行 @AGENTS.md 的 CLAUDE.md 兼容 Claude Code）；无则可留空 ""
   prd_doc: "docs/design/product/PRD.md"           # 可选上游 L1 PRD
   architecture_doc: "docs/design/architecture/Arch.md" # 可选上游 L2 架构设计
   prototype_dir: "docs/assets/prototypes"         # 可选 HTML 原型目录
@@ -16,7 +16,7 @@ docs:
   testing_dir: "docs/testing"
   guides_dir: "docs/guides"
   pitfalls_file: "docs/guides/pitfalls-handbook.md"
-  templates_dir: "docs/templates" # 若项目未本地定制模板，Skill 会自动回退到 sop-kit/templates/
+  templates_dir: "docs/templates" # 按单文件本地优先扩展：本地存在对应模板时优先使用本地版，不存在时自动回退消费 sop-kit/templates/ 母版（新项目无需整包预拷）
 
 stack:
   backend: "Spring Boot 3 / Go / FastAPI / NestJS"

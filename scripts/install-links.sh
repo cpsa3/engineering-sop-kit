@@ -6,7 +6,7 @@ SKILLS_SRC="$KIT_ROOT/skills"
 KIT_NAME="engineering-sop-kit"
 
 TOOL="all"
-MODE="skills"
+MODE="both"
 DRY_RUN="false"
 FORCE="false"
 
@@ -16,15 +16,17 @@ Usage: install-links.sh [options]
 
 Options:
   --tool <antigravity|claude|codex|cursor|all>  Target AI coding tool(s) (default: all)
-  --mode <skills|plugin|both>                   Install mode (default: skills — universally supported)
+  --mode <skills|plugin|both>                   Install mode (default: both — cross-tool skills + AGY plugin + Claude global @import)
   --dry-run                                     Print planned operations without modifying disk
   --force                                       Replace existing symlinks pointing elsewhere
   -h, --help                                    Show this help message
 
 Notes:
-  * Cross-tool best practice: '--mode skills' links open-standard SKILL.md directories to all 4 tools.
-  * Antigravity natively discovers directory symlinks under ~/.gemini/config/plugins/ ('--mode both').
-  * Claude Code manages ~/.claude/plugins/ via registry; test/use plugin mode via:
+  * '--mode skills' links open-standard SKILL.md directories to all 4 tools.
+  * '--mode both' (default) also enables global always-on SOP routing:
+      - Antigravity: links plugin directory under ~/.gemini/config/plugins/
+      - Claude Code: ensures ~/.claude/CLAUDE.md imports @<kit_root>/rules/AGENTS.md (backs up existing non-empty file)
+  * Test/use whole plugin directory explicitly in Claude Code via:
       claude --plugin-dir "<kit_root>"
 EOF
 }
@@ -117,6 +119,42 @@ install_skills_to() {
   done
 }
 
+ensure_claude_global_import() {
+  local target="$1"
+  local import_line="@${KIT_ROOT}/rules/AGENTS.md"
+  local parent
+  parent="$(dirname "$target")"
+
+  if [[ -f "$target" ]] && grep -Fqx "$import_line" "$target"; then
+    echo "ok(same): $target imports $import_line"
+    SKIPPED=$((SKIPPED + 1))
+    return 0
+  fi
+
+  if [[ "$DRY_RUN" == "true" ]]; then
+    if [[ -s "$target" ]]; then
+      echo "[dry-run] backup $target and append $import_line"
+    else
+      echo "[dry-run] write $import_line -> $target"
+    fi
+    LINKED=$((LINKED + 1))
+    return 0
+  fi
+
+  mkdir -p "$parent"
+  if [[ -s "$target" ]]; then
+    local bak
+    bak="${target}.bak.$(date +%Y%m%d-%H%M%S)"
+    cp "$target" "$bak"
+    echo "backup: $target -> $bak"
+    printf '\n%s\n' "$import_line" >> "$target"
+  else
+    printf '%s\n' "$import_line" > "$target"
+  fi
+  echo "link(import): $target <- $import_line"
+  LINKED=$((LINKED + 1))
+}
+
 install_for_tool() {
   local t="$1"
   case "$t" in
@@ -135,7 +173,8 @@ install_for_tool() {
         install_skills_to "$claude_base/skills"
       fi
       if [[ "$MODE" == "plugin" || "$MODE" == "both" ]]; then
-        echo "note(claude-plugin): Claude Code manages ~/.claude/plugins via registry; load whole plugin via: claude --plugin-dir \"$KIT_ROOT\""
+        ensure_claude_global_import "$claude_base/CLAUDE.md"
+        echo "note(claude-plugin): Load whole plugin directory optionally via: claude --plugin-dir \"$KIT_ROOT\""
       fi
       ;;
     codex)

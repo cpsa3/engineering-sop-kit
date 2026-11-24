@@ -78,24 +78,26 @@ engineering-sop-kit/
 
 ### 2. 推荐挂载方式
 ```bash
-# 最稳妥的跨工具默认方式：将 6 个开放标准 Skill 挂载到 Antigravity / Claude Code / Codex / Cursor
-./scripts/install-links.sh --tool all --mode skills
+# 默认方式（推荐）：同时挂载 6 个 Skill + Antigravity 常驻路由插件 + Claude Code 全局 @AGENTS.md 引用
+./scripts/install-links.sh --tool all --mode both
 
-# 若需在 Antigravity 额外启用整包插件（含 rules/AGENTS.md 自动激活）
-./scripts/install-links.sh --tool antigravity --mode both
+# 若只需挂载被动按需触发的 6 个 Skill（不激活全局常驻路由）
+./scripts/install-links.sh --tool all --mode skills
 ```
 
 * **关于原有独立技能 `authoring-technical-specs` / `prd-review`**：仓库中原文件夹继续保留不影响既有记录；启用本套件后，全生命周期研发可直接统一通过 `sop-*` 推进，如希望避免全局 Skill 列表重复触发，可按需移除旧技能软链。
-* **Claude Code 加载整包插件**：
+* **Claude Code 额外按目录调试插件**：
   ```bash
   claude --plugin-dir "/Users/jiechuan/Documents/AI思考/agent-skills/engineering-sop-kit"
   ```
 
 ---
 
-## 四、新项目 30 秒接入流程
+## 四、新项目 30 秒接入流程（免拷贝全套 SOP 与模板）
 
-1. 复制 `templates/project-sop.template.yaml` 为新项目根目录 `.sop-profile.yaml`，填入单测命令、双轨 E2E 脚本、隔离测试库与项目级 `ui_guardrails`。
-2. 直接向任意 AI 工具发起任务：
-   * 0→1 新项目：“使用 `sop-navigator` 从 L1 PRD 开始规划新项目”
-   * 已有基线的常规迭代：“使用 `sop-navigator` 直接进入 Phase X 技术方案设计”
+1. **栈画像（必需）**：复制 `templates/project-sop.template.yaml` 为新项目根目录 `.sop-profile.yaml`，填入启停/测试命令、隔离 E2E 库与 `ui_guardrails`。
+2. **极薄项目规约（推荐 30～50 行，兼容双端 Agent）**：在项目根目录创建 `AGENTS.md`（**只写**构建测试命令与业务/UI 红线，不抄通用 SOP），并配一个仅有 1 行 `@AGENTS.md` 的 `CLAUDE.md`，使 Antigravity、Claude Code、Codex 与 Cursor 读取同一真相源。
+3. **模板扩展（默认零拷贝，本地优先）**：新项目无需预先复制 `docs/templates/`；若日后某项目需要个性化模板，只需把该模板文件放进项目 `docs/templates/` 即可单文件覆盖，其余模板仍自动消费 `sop-kit/templates/` 母版。
+4. 直接向任意 AI 工具发起任务：
+   * 0→1 新项目：“从 L1 PRD 开始规划新项目”（由全局常驻路由自动激活 `sop-navigator`）
+   * 已有基线的常规迭代：“进入 Phase X 技术方案设计”

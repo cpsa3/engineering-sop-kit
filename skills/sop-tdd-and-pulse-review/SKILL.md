@@ -12,7 +12,7 @@ Combines Acceptance Test-Driven Development (against the frozen Testing Matrix) 
 ## Branch, Bug-Fix & TDD Discipline
 
 1. **Feature Branch Only**: Branch from `main` using the project's naming rule (e.g., `feature/phaseX-<slug>`). Never commit directly to `main`.
-2. **Read-Only Diagnosis First on Bug Reports**: If a bug, screenshot, or user failure report arrives mid-phase, perform **read-only diagnosis first** (inspect logs, run minimal reproducible API/protocol probes, present root cause) before editing implementation code; then still write the Red test first.
+2. **Read-Only Diagnosis First on Bug Reports**: If a bug, screenshot, or user failure report arrives mid-phase, perform **read-only diagnosis first** (check `<pitfalls_file>` if present for known root causes, inspect logs, run minimal reproducible API/protocol probes, present root cause) before editing implementation code; then still write the Red test first.
 3. **ATDD + TDD Loop per Task**:
    - Look up mapped `TC-*` IDs in the frozen Testing Matrix.
    - **Red**: Write the failing test(s) first and verify failure is caused by missing behavior (not syntax/import errors).
@@ -32,6 +32,6 @@ Do NOT stop for heavy review after trivial single tasks, EXCEPT automatically di
 
 ### Reviewer Payload & Fix Loop
 
-- Feed the isolated subagent ONLY: project rules + `.sop-profile.yaml` (including `ui_guardrails`) + Phase Spec + frozen Testing Matrix + `git diff <last_reviewed_sha>..HEAD` + `../../reviewers/fresh-context-diff.md`. Never pass coding/debugging chat history.
+- Feed the isolated subagent ONLY: `.sop-profile.yaml` (including `ui_guardrails`) + optional root `AGENTS.md` (or `CLAUDE.md` if present) + Phase Spec + frozen Testing Matrix + `git diff <last_reviewed_sha>..HEAD` + `../../reviewers/fresh-context-diff.md`. Never pass coding/debugging chat history.
 - Require the reviewer to run the **Matrix P0/P1 Bidirectional Check** (proving pre-agreed assertions were actually implemented and not silently weakened).
 - Clear every P0 and P1 issue with regression tests (1 fix+recheck round max; advance `<last_reviewed_sha>` only on `PASS`).

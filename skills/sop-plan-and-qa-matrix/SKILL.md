@@ -11,23 +11,24 @@ Prevents after-the-fact "code-driven test writing" by freezing BOTH the TDD exec
 
 ## Workflow
 
-1. **Draft Plan + Execution Ledger (Merged Single Artifact)**:
-   - Use project `docs/templates/` if present, otherwise `../../templates/plan-ledger.md`.
+1. **Read Pitfalls History First (Flywheel Read Hook)**: If `<pitfalls_file>` (from `.sop-profile.yaml`, e.g., `docs/guides/pitfalls-handbook.md`) exists, scan its case titles and `终极防范与进化方案` first so known project traps and framework edge cases are incorporated directly into the Plan guardrails and Testing Matrix assertions.
+2. **Draft Plan + Execution Ledger (Merged Single Artifact)**:
+   - **Per-File Local-First Template**: Check project `<templates_dir>` (`docs/templates/`) first for `plan-ledger.md` (or `阶段功能实现计划模板.md`); if absent, load `../../templates/plan-ledger.md`.
    - Save to `<phases_dir>/<phase-dir>/YYYY-MM-DD-PhaseX-功能实现计划.md`.
    - Merge task breakdown (`Files` / `Implementation Guardrails` / `Step` / `Test Cases` / `Commit`), live status table (`⬜ 待办` / `🔄 进行中` / `✅ 已完成` + Commit SHA + `TC-ID` mapping), compile checkpoints, and Exit Checklist into one file—never maintain separate duplicate trackers.
    - `Plan` is the **sole owner** of physical file paths (`Create / Modify / Test`) and framework/runtime coding traps—do not duplicate physical file tables back into the upstream L3 Spec.
-2. **Draft Shift-Left Testing Matrix (`ATDD` + Testing Pyramid)**:
-   - Use project `docs/templates/` if present, otherwise `../../templates/testing-matrix.md`.
+3. **Draft Shift-Left Testing Matrix (`ATDD` + Testing Pyramid)**:
+   - **Per-File Local-First Template**: Check project `<templates_dir>` (`docs/templates/`) first for `testing-matrix.md` (or `阶段测试用例矩阵模板.md`); if absent, load `../../templates/testing-matrix.md`.
    - Save to `<testing_dir>/YYYY-MM-DD-PhaseX-测试用例矩阵.md`.
    - Classify every `P0/P1/P2` scenario into explicit tiers (`BE单测`, `FE单测`, `E2E-TrackA`, `E2E-TrackB`, or `真机人工抽检`), specifying concrete Given-When-Then observable assertions (DB final state, HTTP code, exact UI feedback on silent empty responses / 0-byte streams, `390×844` zero horizontal overflow, console 0 error).
    - Ensure required mock branches, protocol probes (`E2E-TrackB`), and fixture files are scheduled explicitly as tasks in the Plan.
-3. **Markdown Self-Audit**:
+4. **Markdown Self-Audit**:
    - Check both documents for half-width `~` collision (use full-width `～` for ranges) and Mermaid double quotes.
-4. **Dispatch Parallel Dual-Perspective Isolated Reviews (1 Round Cap)**:
+5. **Dispatch Parallel Dual-Perspective Isolated Reviews (1 Round Cap)**:
    - Launch **two read-only subagents in parallel** with zero drafting history:
-     1. **4a · Senior Dev / TDD Reviewer**: feed project rules + `.sop-profile.yaml` + Spec + Plan + target source tree + `../../reviewers/senior-dev.md`.
-     2. **4b · QA / SDET Reviewer**: feed project rules + `.sop-profile.yaml` + Spec + Testing Matrix + `../../reviewers/qa-sdet.md`.
-5. **Resolve P0/P1 Findings & Obtain User Sign-Off**:
+     1. **4a · Senior Dev / TDD Reviewer**: feed `.sop-profile.yaml` + optional `AGENTS.md` + Spec + Plan + target source tree + `../../reviewers/senior-dev.md`.
+     2. **4b · QA / SDET Reviewer**: feed `.sop-profile.yaml` + optional `AGENTS.md` + Spec + Testing Matrix + `../../reviewers/qa-sdet.md`.
+6. **Resolve P0/P1 Findings & Obtain User Sign-Off**:
    - Patch missed symbol paths, framework traps, shallow assertions, or missing degradation/auth/protocol test cases (1 round max). Keep code-level paths and framework traps strictly inside `Plan`; only touch upstream `Spec` if DB schema, API payloads, or business rules changed.
    - Report the frozen Plan, Testing Matrix, and both review summaries to the user.
    - **HARD STOP**: Wait for explicit confirmation before opening the feature branch or editing source code.

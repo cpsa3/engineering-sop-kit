@@ -16,10 +16,10 @@ Freezes phase scope, architecture boundaries, executable schemas, exact API/DTO 
 
 ## Workflow
 
-1. **Read Project Baseline**: Inspect `.sop-profile.yaml`, `CLAUDE.md`/`AGENTS.md`, upstream L1 PRD / L2 Architecture docs, and existing UI tokens or reference modules.
+1. **Read Project Baseline**: Inspect `.sop-profile.yaml`, optional root `AGENTS.md` (or `CLAUDE.md` if present), upstream L1 PRD / L2 Architecture docs, and existing UI tokens or reference modules.
 2. **Clarify Ambiguities First**: If target behavior, tenant isolation, failure handling, or multi-option architecture tradeoffs are unclear, ask crisp multiple-choice questions before drafting.
 3. **Draft the Phase Spec**:
-   - Check the target project's local `docs/templates/` first; if absent, load `../../templates/spec-lite.md` or `../../templates/spec-full.md` (via resolved realpath).
+   - **Per-File Local-First Template**: Check project `<templates_dir>` (`docs/templates/`) first for a custom `spec-lite.md` / `spec-full.md` (or Chinese equivalent); if absent, load `../../templates/spec-lite.md` or `../../templates/spec-full.md` (via resolved realpath).
    - Save to `<phases_dir>/<phase-dir>/YYYY-MM-DD-PhaseX-<name>技术方案.md`.
    - Must freeze **What & Contracts ONLY**: **In/Out-of-Scope**, **logical module boundaries** (no physical `.java`/`.vue` file lists), **executable DDL compatible with test DBs**, **SSOT enums**, **domain/scoring/KPI formulas**, **API DTOs & Test Vectors**, **dynamic fallback switches**, **4-layer degradation & rollback**, and **test/mock/fixture hooks**.
    - Keep physical file paths, Task breakdowns, and framework-level coding workarounds (`@Order`, Filter exception wiring, `REPEATABLE READ`, router/interceptor internals) strictly out of Spec—they belong exclusively to `Plan` (`sop-plan-and-qa-matrix`).
@@ -29,7 +29,7 @@ Freezes phase scope, architecture boundaries, executable schemas, exact API/DTO 
    - Clear all `{...}` template placeholders and ensure no sections were folded with ellipses (`...`).
 5. **Dispatch Isolated Architect Review (Mode B · 1 Round Cap)**:
    - Spawn a **read-only subagent with zero prior drafting conversation history** using the runtime's native subagent mechanism.
-   - Feed ONLY: project constitution (`CLAUDE.md`/`AGENTS.md`), `.sop-profile.yaml`, upstream L1/L2 baselines, the drafted Spec path, and `../../reviewers/architect.md` (**Mode B**).
+   - Feed ONLY: `.sop-profile.yaml`, optional root `AGENTS.md` (or `CLAUDE.md`), upstream L1/L2 baselines, the drafted Spec path, and `../../reviewers/architect.md` (**Mode B**).
 6. **Remediate Objective P0/P1 Findings & Escalate to User**:
    - Fix clear P0/P1 defects found by the architect reviewer (1 round max).
    - Present the user with: (a) Spec path, (b) Architect review summary, and (c) up to 3 explicit tradeoffs requiring user sign-off.

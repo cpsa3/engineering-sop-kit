@@ -1,13 +1,13 @@
 ---
 name: sop-navigator
-description: Use when starting a new feature phase, onboarding a repository to the closed-loop engineering SOP, or determining the next required design, review, coding, or verification gate.
+description: Use when starting a 0-to-1 project, planning or building a new feature or phase, refactoring architecture, onboarding a repository to the engineering SOP, or determining the next design, review, coding, testing, or PR gate.
 ---
 
 # Engineering SOP Navigator
 
 ## Overview
 
-Unified facade for the complete L1-to-Release AI software engineering closed-loop SOP (`0A L1 PRD -> 0B L2 Arch/Prototype -> 1..2 L3 Spec -> 3..4 Plan+QA Matrix -> 5..7 ATDD/TDD+Pulse Review -> 8..10 Dual-Track E2E+Report+Pitfall Learning`), with automatic Fast-Track / Full-Track routing.
+Unified facade for the complete L1-to-Release AI software engineering closed-loop SOP (`0A L1 PRD -> 0B L2 Arch/Prototype -> 1..2 L3 Spec -> 3..4 Plan+QA Matrix -> 5..7 ATDD/TDD+Pulse Review -> 8..10 Dual-Track E2E (+ UI Check) + Pre-PR Wrap-Up + PR`), with automatic Fast-Track / Full-Track routing.
 
 ```text
 [Full-Track (0->1 / Major Refactor)]
@@ -32,8 +32,9 @@ Unified facade for the complete L1-to-Release AI software engineering closed-loo
 ## Quick Setup for New Repositories
 
 1. Locate this kit root cleanly (even through symlinks) via realpath of this skill directory (`../../templates/` and `../../reviewers/`).
-2. Inspect `.sop-profile.yaml`, `CLAUDE.md`, or `AGENTS.md` in the target project.
-3. If stack commands or `ui_guardrails` are missing, initialize `.sop-profile.yaml` from `../../templates/project-sop.template.yaml` so unit tests, Track A/B E2E, isolated DB, and viewports are explicit.
+2. Inspect `.sop-profile.yaml` and optional project `AGENTS.md` (plus `CLAUDE.md` if present).
+3. Initialize `.sop-profile.yaml` from `../../templates/project-sop.template.yaml` so stack commands, `e2e_database`, and `ui_guardrails` are explicit. Keep project `docs/templates/` optional (**per-file local-first override**: use local file when present, automatically fall back to `../../templates/` when absent—never bulk-copy unmodified kit templates).
+4. If no project constitution exists, create a thin root `AGENTS.md` (`30～50` lines containing **ONLY** project build/test commands + domain/UI non-negotiables—zero duplicated generic SOP text) plus a 1-line `CLAUDE.md` containing `@AGENTS.md` so Antigravity, Claude Code, Codex, and Cursor read one single source of truth.
 
 ## Phase Routing Table
 
