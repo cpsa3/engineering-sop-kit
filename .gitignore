@@ -1,0 +1,12 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local backups & Python cache
+*.bak.*
+__pycache__/
+*.py[cod]

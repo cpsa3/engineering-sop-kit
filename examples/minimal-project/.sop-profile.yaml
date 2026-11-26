@@ -1,0 +1,63 @@
+# 示例项目栈画像 (.sop-profile.yaml)
+# 将本文件复制到你的业务仓库根目录并按实际技术栈修改
+
+project:
+  name: "acme-billing-portal"
+  description: "多租户 SaaS 账单与对账门户示例"
+  main_branch: "main"
+  feature_branch_pattern: "feature/phase{X}-{slug}"
+
+docs:
+  constitution_file: "AGENTS.md"
+  prd_doc: "docs/design/product/PRD.md"
+  architecture_doc: "docs/design/architecture/Arch.md"
+  prototype_dir: "docs/assets/prototypes"
+  phases_dir: "docs/phases"
+  testing_dir: "docs/testing"
+  guides_dir: "docs/guides"
+  pitfalls_file: "docs/guides/pitfalls-handbook.md"
+  templates_dir: "docs/templates"
+
+stack:
+  backend: "Spring Boot 3 (Java 17)"
+  frontend: "Vue 3 + TypeScript + Vite"
+  database: "PostgreSQL 16"
+  e2e_framework: "Playwright"
+
+commands:
+  dev_start: "./scripts/start-dev.sh"
+  backend_unit_test: "./mvnw test"
+  frontend_unit_test: "npm --prefix web test && npm --prefix web run build"
+  e2e_track_a: "./scripts/run-e2e.sh"
+  e2e_track_b: "N/A"
+
+isolation:
+  e2e_database: "acme_billing_e2e"
+  e2e_ports: "18080, 15173"
+  protected_files:
+    - ".env"
+    - ".env.*"
+    - "secrets/"
+
+ui_viewports:
+  enabled: true
+  profiles:
+    - name: "mobile"
+      viewport: "390x844"
+      checks: ["zero horizontal overflow", "safe-area bottom", "touch target >= 44px"]
+    - name: "desktop"
+      viewport: "1280x800"
+      checks: ["responsive collapse < 880px", "no header wrap"]
+
+ui_guardrails:
+  - "异步列表与空态必须互斥守卫（items.length === 0 && !loading && !error）"
+  - "所有金额展示必须使用服务端返回的分值整数格式化，禁止前端浮点四则运算"
+  - "导出类按钮点击后必须防重并展示进行中状态，失败时显式提示可重试原因"
+
+pulse_review_thresholds:
+  max_files_between_reviews: 30
+  max_lines_between_reviews: 1500
+  high_risk_domains:
+    - "auth / RBAC / multi-tenant isolation (BOLA)"
+    - "billing amount rounding / currency precision"
+    - "bulk export / streaming memory bounds"

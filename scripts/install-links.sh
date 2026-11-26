@@ -9,6 +9,7 @@ TOOL="all"
 MODE="both"
 DRY_RUN="false"
 FORCE="false"
+UNINSTALL="false"
 
 usage() {
   cat <<'EOF'
@@ -16,14 +17,16 @@ Usage: install-links.sh [options]
 
 Options:
   --tool <antigravity|claude|codex|cursor|all>  Target AI coding tool(s) (default: all)
-  --mode <skills|plugin|both>                   Install mode (default: both — cross-tool skills + AGY plugin + Claude global inline block)
+  --mode <skills|plugin|both>                   Install/uninstall scope (default: both)
+  --uninstall                                   Safely remove kit symlinks and Claude inline managed block
   --dry-run                                     Print planned operations without modifying disk
-  --force                                       Replace existing symlinks pointing elsewhere
+  --force                                       Install: replace symlinks pointing elsewhere
+                                                Uninstall: remove matching skill/plugin symlinks regardless of target
   -h, --help                                    Show this help message
 
 Notes:
   * '--mode skills' links open-standard SKILL.md directories to all 4 tools.
-  * '--mode both' (default) also enables global always-on SOP routing:
+  * '--mode both' (default) also manages global always-on SOP routing:
       - Antigravity: links plugin directory under ~/.gemini/config/plugins/
       - Claude Code: syncs <!-- BEGIN engineering-sop-kit --> inline rules block in ~/.claude/CLAUDE.md (backs up custom rules)
   * Test/use whole plugin directory explicitly in Claude Code via:
@@ -40,6 +43,10 @@ while [[ $# -gt 0 ]]; do
     --mode)
       MODE="${2:-}"
       shift 2
+      ;;
+    --uninstall)
+      UNINSTALL="true"
+      shift
       ;;
     --dry-run)
       DRY_RUN="true"
@@ -72,6 +79,7 @@ case "$MODE" in
 esac
 
 LINKED=0
+REMOVED=0
 SKIPPED=0
 
 link_one() {
@@ -109,6 +117,37 @@ link_one() {
   LINKED=$((LINKED + 1))
 }
 
+unlink_one() {
+  local expected_src="$1"
+  local dest="$2"
+
+  if [[ ! -L "$dest" ]]; then
+    if [[ -e "$dest" ]]; then
+      echo "skip(not a symlink): $dest"
+    else
+      echo "ok(absent): $dest"
+    fi
+    SKIPPED=$((SKIPPED + 1))
+    return 0
+  fi
+
+  local current
+  current="$(readlink "$dest")"
+  if [[ "$FORCE" != "true" && "$current" != "$expected_src" && "$current" != *"$KIT_NAME"* ]]; then
+    echo "skip(symlink points elsewhere -> $current): $dest (pass --force to remove)"
+    SKIPPED=$((SKIPPED + 1))
+    return 0
+  fi
+
+  if [[ "$DRY_RUN" == "true" ]]; then
+    echo "[dry-run] rm \"$dest\" (was -> $current)"
+  else
+    rm "$dest"
+    echo "unlink: $dest (was -> $current)"
+  fi
+  REMOVED=$((REMOVED + 1))
+}
+
 install_skills_to() {
   local dest_root="$1"
   for skill_dir in "$SKILLS_SRC"/*; do
@@ -116,6 +155,16 @@ install_skills_to() {
     local skill_name
     skill_name="$(basename "$skill_dir")"
     link_one "$skill_dir" "$dest_root/$skill_name"
+  done
+}
+
+uninstall_skills_from() {
+  local dest_root="$1"
+  for skill_dir in "$SKILLS_SRC"/*; do
+    [[ -d "$skill_dir" ]] || continue
+    local skill_name
+    skill_name="$(basename "$skill_dir")"
+    unlink_one "$skill_dir" "$dest_root/$skill_name"
   done
 }
 
@@ -186,6 +235,56 @@ PY
   fi
 }
 
+remove_claude_global_block() {
+  local target="$1"
+  local status
+  status=$(python3 - "$target" "$DRY_RUN" <<'PY'
+import datetime, pathlib, re, shutil, sys
+
+target = pathlib.Path(sys.argv[1])
+dry_run = sys.argv[2] == "true"
+
+if not target.exists():
+    print(f"ok(absent): {target}")
+    print("RESULT=SKIPPED")
+    sys.exit(0)
+
+begin_marker = "<!-- BEGIN engineering-sop-kit -->"
+end_marker = "<!-- END engineering-sop-kit -->"
+pattern = re.compile(r"\n*" + re.escape(begin_marker) + r".*?" + re.escape(end_marker) + r"\n*", re.DOTALL)
+
+old_text = target.read_text(encoding="utf-8")
+if not pattern.search(old_text):
+    print(f"ok(absent): {target} has no engineering-sop-kit inline block")
+    print("RESULT=SKIPPED")
+    sys.exit(0)
+
+remaining = pattern.sub("\n\n", old_text).strip()
+new_text = (remaining + "\n") if remaining else ""
+
+if dry_run:
+    print(f"[dry-run] remove engineering-sop-kit inline block from {target}")
+    print("RESULT=REMOVED")
+    sys.exit(0)
+
+if remaining:
+    bak = target.with_name(f"{target.name}.bak.{datetime.datetime.now().strftime('%Y%m%d-%H%M%S')}")
+    shutil.copy2(target, bak)
+    print(f"backup: {target} -> {bak}")
+
+target.write_text(new_text, encoding="utf-8")
+print(f"unlink(inline): removed {begin_marker} block from {target}")
+print("RESULT=REMOVED")
+PY
+)
+  echo "$status" | grep -v '^RESULT='
+  if echo "$status" | grep -q '^RESULT=REMOVED$'; then
+    REMOVED=$((REMOVED + 1))
+  else
+    SKIPPED=$((SKIPPED + 1))
+  fi
+}
+
 install_for_tool() {
   local t="$1"
   case "$t" in
@@ -229,12 +328,61 @@ install_for_tool() {
   esac
 }
 
+uninstall_for_tool() {
+  local t="$1"
+  case "$t" in
+    antigravity)
+      local agy_base="$HOME/.gemini/config"
+      if [[ "$MODE" == "skills" || "$MODE" == "both" ]]; then
+        uninstall_skills_from "$agy_base/skills"
+      fi
+      if [[ "$MODE" == "plugin" || "$MODE" == "both" ]]; then
+        unlink_one "$KIT_ROOT" "$agy_base/plugins/$KIT_NAME"
+      fi
+      ;;
+    claude)
+      local claude_base="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+      if [[ "$MODE" == "skills" || "$MODE" == "both" ]]; then
+        uninstall_skills_from "$claude_base/skills"
+      fi
+      if [[ "$MODE" == "plugin" || "$MODE" == "both" ]]; then
+        remove_claude_global_block "$claude_base/CLAUDE.md"
+      fi
+      ;;
+    codex)
+      local codex_base="${CODEX_HOME:-$HOME/.codex}"
+      if [[ "$MODE" == "skills" || "$MODE" == "both" ]]; then
+        uninstall_skills_from "$codex_base/skills"
+      fi
+      ;;
+    cursor)
+      local cursor_base="$HOME/.cursor"
+      if [[ "$MODE" == "skills" || "$MODE" == "both" ]]; then
+        uninstall_skills_from "$cursor_base/skills"
+      fi
+      ;;
+  esac
+}
+
+run_action() {
+  local t="$1"
+  if [[ "$UNINSTALL" == "true" ]]; then
+    uninstall_for_tool "$t"
+  else
+    install_for_tool "$t"
+  fi
+}
+
 if [[ "$TOOL" == "all" ]]; then
   for t in antigravity claude codex cursor; do
-    install_for_tool "$t"
+    run_action "$t"
   done
 else
-  install_for_tool "$TOOL"
+  run_action "$TOOL"
 fi
 
-echo "Done (dry_run=$DRY_RUN mode=$MODE). linked=$LINKED skipped=$SKIPPED"
+if [[ "$UNINSTALL" == "true" ]]; then
+  echo "Done (action=uninstall dry_run=$DRY_RUN mode=$MODE). removed=$REMOVED skipped=$SKIPPED"
+else
+  echo "Done (action=install dry_run=$DRY_RUN mode=$MODE). linked=$LINKED skipped=$SKIPPED"
+fi

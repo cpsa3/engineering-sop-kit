@@ -1,9 +1,64 @@
-# Engineering SOP Kit (`v1.1.0` · 一核多壳 · 全生命周期 AI 研发闭环套件)
+# Engineering SOP Kit
 
-> 融合标准化工程模板与真实多项目研发实战沉淀，为 **Google Antigravity**、**Claude Code**、**OpenAI Codex CLI** 与 **Cursor** 提供统一的渐进加载闭环体系：**L1 产品 PRD → L2 系统架构与原型 → 三档自适应阶段方案 (`Express` / `Lite` / `Full`) → L4 实现计划与参数化测试矩阵 → ATDD/TDD → 零历史脉冲 Diff 审查 → 双轨 E2E 门禁 → 矩阵销账报告 → PR 与错题飞轮进化**。
+[![Release](https://img.shields.io/badge/release-v1.1.0-blue.svg)](./CHANGELOG.md)
+[![Validate Kit](https://github.com/cpsa3/engineering-sop-kit/actions/workflows/validate.yml/badge.svg)](https://github.com/cpsa3/engineering-sop-kit/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Standard: agentskills.io](https://img.shields.io/badge/standard-agentskills.io-purple.svg)](https://agentskills.io)
+
+> **一核多壳 · 全生命周期 AI 研发闭环套件** — 融合标准化工程模板与多项目实战沉淀，为 **Google Antigravity**、**Claude Code**、**OpenAI Codex CLI** 与 **Cursor** 提供统一的渐进加载工程闭环：**L1 产品 PRD → L2 系统架构与原型 → 三档自适应阶段方案 (`Express` / `Lite` / `Full`) → L4 实现计划与参数化测试矩阵 → ATDD/TDD → 零历史脉冲 Diff 审查 → 双轨 E2E 门禁 → 矩阵销账报告 → PR 与错题飞轮进化**。
 >
-> * **当前版本**：[`v1.1.0`](./CHANGELOG.md)（完整演进说明见 [CHANGELOG.md](./CHANGELOG.md)）
-> * **开源标准内核**：`6` 个按需渐进加载 [`agentskills.io`](https://agentskills.io) Skill ＋ `5` 位零历史隔离审阅专家 ＋ `10` 套去业务化工程模板
+> *A stack-agnostic, cross-tool AI software engineering closed-loop SOP kit built on the open [`agentskills.io`](https://agentskills.io) standard — featuring 6 progressive-disclosure skills, 5 fresh-context isolated reviewer checklists, and 10 domain-clean engineering templates.*
+
+---
+
+## 快速上手（Quick Start · 30 秒接入）
+
+### 1. 克隆并校验套件
+
+```bash
+git clone https://github.com/cpsa3/engineering-sop-kit.git
+cd engineering-sop-kit
+./scripts/validate-kit.sh
+```
+
+### 2. 一键挂载到本机 AI 编程工具
+
+```bash
+# 先预演（不改磁盘），确认将创建的软链与 Claude 受控规则块
+./scripts/install-links.sh --dry-run
+
+# 正式跨端挂载（Antigravity + Claude Code + Codex CLI + Cursor）
+./scripts/install-links.sh --tool all --mode both
+```
+
+<details>
+<summary>按需挂载、Claude 临时调试与一键卸载命令</summary>
+
+```bash
+# 仅挂载 6 个按需触发 Skill（不注入全局常驻路由规则）
+./scripts/install-links.sh --tool all --mode skills
+
+# 仅针对单个宿主挂载（antigravity | claude | codex | cursor）
+./scripts/install-links.sh --tool claude --mode both
+
+# Claude Code 临时目录调试（不写入全局配置）
+claude --plugin-dir "$(pwd)"
+
+# 安全卸载（精准移除套件软链与 ~/.claude/CLAUDE.md 中的受控注释块，保留个人自定义规则）
+./scripts/install-links.sh --tool all --mode both --uninstall --dry-run
+./scripts/install-links.sh --tool all --mode both --uninstall
+```
+
+</details>
+
+### 3. 业务项目 30 秒接入（零模板拷贝）
+
+参考完整最小样例 [`examples/minimal-project/`](./examples/minimal-project/)：
+
+1. **添加 `.sop-profile.yaml`**：从 [project-sop.template.yaml](./templates/project-sop.template.yaml) 复制到目标项目根目录，填入单测、双轨 E2E、隔离库及 `ui_guardrails`。
+2. **创建极薄项目规约**：根目录建 `AGENTS.md`（`30～50` 行，**只写**项目命令与业务/UI 红线，不抄通用 SOP），并配 1 行 `@AGENTS.md` 的 `CLAUDE.md`，实现四端共读同一真源。
+3. **单文件本地优先覆盖（可选）**：仅当需要定制某份模板时，在业务仓库 `docs/templates/` 放入同名文件即可单文件覆盖，其余自动继承套件母版。
+4. 直接向 AI 下达需求：新立项说“从 L1 PRD 开始规划新项目”；小增量改动说“按 Express-Track 评估并出方案”。
 
 ---
 
@@ -54,7 +109,7 @@ flowchart TB
     subgraph L3["3. 对抗检查与文档资产层 (5 Reviewers · 10 Templates · Scripts)"]
         REV["零历史隔离审阅清单\nprd-challenger / architect / senior-dev / qa-sdet / diff"]
         TPL["10 套去业务化标准模板\n(本地 docs/templates/ 单文件优先覆盖)"]
-        CHK["validate-kit.sh / install-links.sh\n版本+CHANGELOG门禁 · 跨端挂载"]
+        CHK["validate-kit.sh / install-links.sh\n版本+CHANGELOG门禁 · 跨端挂载与卸载"]
     end
 
     subgraph L4["4. 目标业务仓库解耦层 (Target Repo Boundary)"]
@@ -110,7 +165,7 @@ flowchart LR
 
 ---
 
-## 五、目录结构、接入指南与维护规范
+## 五、目录结构与维护规范
 
 ### 1. 目录树（`6 Skills · 5 Reviewers · 10 Templates`）
 
@@ -120,7 +175,10 @@ engineering-sop-kit/
 ├── .claude-plugin/plugin.json      # Claude Code 插件清单 (version: 1.1.0)
 ├── .codex-plugin/plugin.json       # OpenAI Codex CLI 插件清单 (version: 1.1.0)
 ├── .cursor-plugin/plugin.json      # Cursor 插件清单 (version: 1.1.0)
+├── .github/workflows/validate.yml  # GitHub Actions 自动化结构与脚本校验 CI
 ├── CHANGELOG.md                    # 演进 Release Note（与清单 version 强绑定）
+├── CONTRIBUTING.md                 # 贡献与设计红线指南
+├── LICENSE                         # MIT 开源协议
 ├── AGENTS.md                       # 跨工具通用七条工程红线（含只读先诊、真实探针、文档与收口契约）
 ├── rules/AGENTS.md                 # Antigravity 插件与 Claude Code 全局受控规则块
 ├── skills/                         # 6 个开放标准模块化 Skill（含 agents/openai.yaml）
@@ -136,36 +194,24 @@ engineering-sop-kit/
 │   ├── testing-matrix.md           # ATDD 参数化折叠测试用例矩阵与双向核销记录模板
 │   ├── e2e-report.md               # 双轨 E2E 验收与矩阵双向核销报告模板
 │   └── pitfalls-handbook.md        # 五段式双层进化错题本模板
+├── examples/
+│   └── minimal-project/            # 最小接入样例（.sop-profile.yaml + 薄版 AGENTS.md + Express 范例）
 └── scripts/
-    ├── install-links.sh            # 跨工具挂载脚本（skills 软链 + Claude 内联受控块同步）
+    ├── install-links.sh            # 跨工具挂载与卸载脚本（skills 软链 + Claude 内联受控块同步）
     └── validate-kit.sh             # 全量校验（清单版本、CHANGELOG、模板章、相对路径、~ 防线）
 ```
 
-### 2. 跨工具自检与挂载命令
-
-```bash
-# 1. 套件结构、版本一致性、CHANGELOG 与波浪号卫生全量校验
-./scripts/validate-kit.sh
-
-# 2. 挂载预演（不写磁盘）与正式跨端挂载
-./scripts/install-links.sh --dry-run
-./scripts/install-links.sh --tool all --mode both
-```
-
-* 若仅挂载按需触发 Skill（不激活全局常驻规则）：使用 `./scripts/install-links.sh --tool all --mode skills`。
-* Claude Code 临时目录调试：`claude --plugin-dir "/Users/jiechuan/Documents/AI思考/agent-skills/engineering-sop-kit"`。
-
-### 3. 新项目 30 秒接入流程（免拷贝全套模板）
-
-1. **配置 `.sop-profile.yaml`**：从 [project-sop.template.yaml](./templates/project-sop.template.yaml) 复制到目标项目根目录，填入单测、双轨 E2E、隔离库及 `ui_guardrails`。
-2. **创建极薄项目规约**：根目录建 `AGENTS.md`（`30～50` 行，**只写**项目命令与业务/UI 红线，不抄通用 SOP）并配 1 行 `@AGENTS.md` 的 `CLAUDE.md`，实现 Antigravity / Claude Code / Codex / Cursor 共读同一真相源。
-3. **单文件本地优先覆盖**：项目按需在 `docs/templates/` 放入定制模板即可单文件覆盖，其余继续自动继承套件 `templates/`。
-4. 直接向 AI 下达需求：新立项说“从 L1 PRD 开始规划新项目”；小增量改动说“按 Express-Track 评估并出方案”。
-
-### 4. 套件自身迭代发版规范（Maintainer Checklist）
+### 2. 套件自身迭代发版规范（Maintainer Checklist）
 
 每次升级 `engineering-sop-kit` 时，必须按以下 4 步收口：
 1. 同步递增 `.claude-plugin/plugin.json`、`.codex-plugin/plugin.json` 与 `.cursor-plugin/plugin.json` 中的 `"version"`；
 2. 在 [CHANGELOG.md](./CHANGELOG.md) 顶部追加对应 `## [<version>] - YYYY-MM-DD` Release Note（写清 `Why / Added / Changed / Sync & Compatibility`）；
 3. 运行 `./scripts/validate-kit.sh` 验证清单版本、CHANGELOG 章节与全部规则/路径无误；
-4. 运行 `./scripts/install-links.sh --tool all --mode both` 同步各端挂载与 `~/.claude/CLAUDE.md` 内联受控块。
+4. 运行 `./scripts/install-links.sh --tool all --mode both --force` 同步各端挂载与 `~/.claude/CLAUDE.md` 内联受控块。
+
+---
+
+## 参与贡献与开源协议
+
+- 欢迎提交 Issue 与 Pull Request，贡献规范详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+- 本项目基于 [MIT License](./LICENSE) 开源。

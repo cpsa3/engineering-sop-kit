@@ -1,0 +1,25 @@
+name: Validate Engineering SOP Kit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Shell syntax check
+        run: bash -n scripts/install-links.sh scripts/validate-kit.sh
+
+      - name: Run full kit validation
+        run: ./scripts/validate-kit.sh
+
+      - name: Smoke-test install and uninstall dry-run
+        run: |
+          ./scripts/install-links.sh --tool all --mode both --dry-run
+          ./scripts/install-links.sh --tool all --mode both --uninstall --dry-run
