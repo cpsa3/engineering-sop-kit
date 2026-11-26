@@ -26,7 +26,7 @@ Complete ALL wrap-up docs in one clean `docs(...)` commit **before** entering St
    - **Per-File Local-First Template**: Check project `<templates_dir>` (`docs/templates/`) first for `e2e-report.md` (or `端到端UI自动化验证报告模板.md`); if absent, load `../../templates/e2e-report.md`.
    - Save to `<testing_dir>/YYYY-MM-DD-PhaseX-端到端UI自动化验证报告.md`.
    - Bind the **final Code/Test Baseline Commit SHA** on every pass row (subsequent pure `docs(...)` wrap-up commits do not trigger a SHA-chasing loop).
-   - **Zero-Hiding Rule**: Cross-check every `TC-*` from the frozen Testing Matrix into the report table (`✅ 通过` / `⬜ 真机人工待验` / `❌ 阻塞`). Never delete planned test cases to make coverage look 100%.
+   - **Zero-Hiding Rule**: Cross-check every `TC-*` from the frozen Testing Matrix (or Section 3 embedded table in `轻量方案与实现计划.md` for `Express-Track`) into the report table (`✅ 通过` / `⬜ 真机人工待验` / `❌ 阻塞`). Never delete planned test cases to make coverage look 100%.
 2. **Git-Log Pitfall Review (No Filler, Code First, Auto-Init)**:
    - Scan `git log` fix commits on the branch before opening PR (no separate scratchpad section needed)—skip trivial typos and only capture reusable, non-obvious traps.
    - If `<pitfalls_file>` does not exist yet when a reusable pitfall warrants recording, initialize it automatically using local `<templates_dir>` override if present, otherwise `../../templates/pitfalls-handbook.md`.
@@ -37,3 +37,9 @@ Complete ALL wrap-up docs in one clean `docs(...)` commit **before** entering St
 ## Step 10: Clean Gate & Open PR
 
 Verify protected files (`.env`, secrets) are untouched, working tree is clean, and `git diff <Code_SHA>..HEAD` contains zero unverified production/test code drift; then push branch and open PR into `main` (write GitHub PR titles and descriptions in Chinese by default when creating/drafting PRs)—**never run local `git merge` into `main`** unless explicitly permitted by repo policy.
+
+Finally, close out with a compact **Stage Handover Card** listing:
+1. **Deliverables Manifest Table**: PR URL/branch, final Code/Test SHA, `E2E 验收报告`, updated `Plan Ledger`/`Matrix`/`README.md`/`pitfalls-handbook.md` with statuses (`✅ 已通过`/`✅ 已更新`/`⬜ 真机待人工`);
+2. **Verification & Review Summary**: unit, Track A, Track B Canary, UI visual check & Pre-PR diff reviewer verdicts (`PASS`);
+3. **Manual Verification Checklist / Gaps**: explicit list of any non-automated manual checks remaining;
+4. **Loop Position**: `Step 8～10 (E2E + Wrap-Up + PR) 完成 ──▶ 等待人工 PR 合入与发版`.

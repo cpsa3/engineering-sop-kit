@@ -1,4 +1,4 @@
 interface:
   display_name: "AI 工程闭环 SOP 总控路由"
-  short_description: "识别项目当前研发阶段，调度方案设计、左移测试矩阵、TDD编码与E2E验收门禁"
-  default_prompt: "使用 $sop-navigator 检查当前项目研发阶段，确认下一步必须通过的方案、测试与审查门禁。"
+  short_description: "识别项目研发阶段并路由 Express 轻量单门禁 / Fast / Full 全闭环开发与验收"
+  default_prompt: "使用 $sop-navigator 评估变更体量与风险，自动路由 Express-Track 单门禁或标准多门禁并确认下一步必需检查。"

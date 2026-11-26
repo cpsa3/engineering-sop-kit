@@ -22,10 +22,15 @@ Covers product discovery (L1 PRD) and global system architecture + full-flow HTM
    - Save to `docs/design/product/YYYY-MM-DD-<project>-产品方案设计.md` (or path from `.sop-profile.yaml`).
    - **No-Shortcut Screen Rule**: Explicitly wireframe EVERY screen and modal in the flow (home, processing/async, result/HITL, edit modal, empty/no-match, quality error, success, history list & detail)—never abbreviate secondary or error screens.
 3. **Markdown & Placeholder Self-Audit**: Clear all `{...}` placeholders, convert paragraph/table ranges to full-width `～`, double-quote Mermaid nodes containing `()` or `/`, verify zero ambiguous words (`尽快/适当/合理`).
-4. **Dispatch Isolated PRD Review (1 Round Cap)**:
-   - Spawn a **read-only subagent with zero drafting history**.
-   - Feed ONLY: `.sop-profile.yaml` + optional project `AGENTS.md` (if present) + drafted PRD + `../../reviewers/prd-challenger.md`.
-5. **Fix & Escalate to User**: Patch objective P0/P1 ambiguities/missing screens (1 round max), then present PRD + review summary + up to 3 business tradeoffs for **explicit user approval** before Step 0B.
+4. **Dispatch Isolated PRD Review (1 Round Cap · Sandbox Safe)**:
+   - Spawn a **read-only subagent with zero drafting history**. If restricted to workspace paths, read `../../reviewers/prd-challenger.md` first and inline it into the prompt; pass ONLY in-workspace file paths (`.sop-profile.yaml` + optional project `AGENTS.md`/`CLAUDE.md` + drafted PRD).
+5. **Fix & Stage Handover Report**:
+   - Patch objective P0/P1 ambiguities/missing screens (1 round max), then present a compact **Stage Handover Card** (do not re-paste prose):
+     1) **Deliverables Manifest Table**: artifact role, clickable file link (`PRD`), 1-line summary, status (`🟡 待拍板`);
+     2) **Review & Gate Conclusion**: `prd-challenger` verdict + resolved P0/P1 findings;
+     3) **Key Tradeoffs**: `<= 3` explicit business options awaiting sign-off;
+     4) **Loop Position**: `Step 0A (L1 PRD) ──▶ Confirm to proceed to Step 0B (L2 Architecture & Prototype)`.
+   - **HARD STOP** until explicit user approval.
 
 ## Step 0B: L2 System Architecture & Storyboard Prototype + Isolated `architect` (Mode A) Review
 
@@ -36,5 +41,11 @@ Covers product discovery (L1 PRD) and global system architecture + full-flow HTM
 2. **Full-Flow Storyboard HTML Prototype (When UI Applies)**:
    - Read existing master CSS/design tokens first (**Tokens First**); never invent clashing colors or thick toy borders.
    - Render a **flat full-flow storyboard** showing ALL main screens + error/empty branches side-by-side (never hide downstream screens behind click-only modals).
-3. **Markdown Self-Audit**, then spawn a **zero-history read-only architect subagent** fed with: `.sop-profile.yaml` + optional project `AGENTS.md` + approved L1 PRD + drafted L2 Arch (+ prototype) + `../../reviewers/architect.md` (**Mode A**).
-4. **Fix & Escalate to User**: Fix objective P0/P1 gaps (1 round max) and obtain **explicit user approval** before proceeding to Step 1 (`sop-spec-and-review`).
+3. **Markdown Self-Audit**, then spawn a **zero-history read-only architect subagent** (inline `../../reviewers/architect.md` Mode A when sandbox-restricted), fed with: `.sop-profile.yaml` + optional project `AGENTS.md`/`CLAUDE.md` + approved L1 PRD + drafted L2 Arch (+ prototype).
+4. **Fix & Stage Handover Report**:
+   - Fix objective P0/P1 gaps (1 round max), then output a compact **Stage Handover Card** (do not re-paste full docs):
+     1) **Deliverables Manifest Table**: ALL produced/updated files this step (`L2 系统技术架构与选型方案`, `HTML 全流程故事板原型`, updated `docs/README.md` / `.sop-profile.yaml` if touched) with clickable links, 1-line summary, and status (`🟡 待拍板`);
+     2) **Review & Gate Conclusion**: `architect (Mode A)` verdict, fixed P0/P1 gaps & visual/token audit check;
+     3) **Key Tradeoffs**: `<= 3` ADR/architecture decisions with recommendation;
+     4) **Loop Position**: `Step 0B (L2 Arch + Prototype) ──▶ Confirm to proceed to Step 1 (Phase Spec / Express-Track)`.
+   - **HARD STOP** for explicit user approval before `sop-spec-and-review`.

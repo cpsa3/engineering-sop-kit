@@ -1,4 +1,4 @@
 interface:
-  display_name: "阶段技术方案与架构师隔离审阅"
-  short_description: "冻结阶段Spec、DDL、API契约与四层降级，并派发零历史架构师Subagent隔离把关"
-  default_prompt: "使用 $sop-spec-and-review 起草本阶段技术方案，并按架构师隔离审阅清单完成一轮对抗检查后呈报确认。"
+  display_name: "阶段方案 (Express/Lite/Full) 与隔离审阅"
+  short_description: "按体量选档 Express 三合一或 Lite/Full 方案，置顶 30 秒摘要卡并派发零历史隔离审阅"
+  default_prompt: "使用 $sop-spec-and-review 按 0 DDL / 复用基建自动选用 Spec-Express 或 Lite/Full，引用上游契约仅写增量差异并完成隔离审阅。"

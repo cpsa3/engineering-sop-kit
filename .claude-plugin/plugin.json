@@ -1,6 +1,6 @@
 {
   "name": "engineering-sop-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cross-tool AI software engineering closed-loop SOP kit (Spec -> Isolated Architect Review -> Plan + QA Matrix -> Parallel Dev/QA Review -> ATDD/TDD -> Pulse Diff Review -> Dual-Track E2E -> Matrix Sign-Off Report -> PR & Pitfall Learning).",
   "author": {
     "name": "jiechuan"

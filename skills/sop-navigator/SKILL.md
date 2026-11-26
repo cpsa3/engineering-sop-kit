@@ -1,13 +1,13 @@
 ---
 name: sop-navigator
-description: Use when starting a 0-to-1 project, planning or building a new feature or phase, refactoring architecture, onboarding a repository to the engineering SOP, or determining the next design, review, coding, testing, or PR gate.
+description: Use when starting a 0-to-1 project, planning or integrating an incremental endpoint/feature/UI (Express-Track), designing a phase, refactoring architecture, onboarding a repository to the SOP, or determining the next gate.
 ---
 
 # Engineering SOP Navigator
 
 ## Overview
 
-Unified facade for the complete L1-to-Release AI software engineering closed-loop SOP (`0A L1 PRD -> 0B L2 Arch/Prototype -> 1..2 L3 Spec -> 3..4 Plan+QA Matrix -> 5..7 ATDD/TDD+Pulse Review -> 8..10 Dual-Track E2E (+ UI Check) + Pre-PR Wrap-Up + PR`), with automatic Fast-Track / Full-Track routing.
+Unified facade for the complete L1-to-Release AI software engineering closed-loop SOP (`0A L1 PRD -> 0B L2 Arch/Prototype -> 1E Express OR 1..4 Fast-Track Spec+Plan+QA -> 5..7 ATDD/TDD+Pulse Review -> 8..10 Dual-Track E2E (+ UI Check) + Pre-PR Wrap-Up + PR`), with automatic Express / Fast / Full adaptive routing.
 
 ```text
 [Full-Track (0->1 / Major Refactor)]
@@ -16,17 +16,19 @@ Unified facade for the complete L1-to-Release AI software engineering closed-loo
    ▼
 0B. L2 System Arch (+ Storyboard Prototype) ─▶ Architect(Mode A) Review ─▶ [Sign-Off]
    │
-   ▼ (Fast-Track: existing PRD & Arch unchanged -> jump straight here)
-1. L3 Phase Spec (Lite/Full) ─▶ 2. Architect(Mode B) Review ─▶ [Sign-Off]
-   │
-   ▼
-3. Plan + QA Matrix ─▶ 4. Parallel Review (Dev || QA) ─▶ [Sign-Off]
-   │
-   ▼
-5. ATDD/TDD Coding ─▶ 6. Pulse/Pre-PR Diff Review ─▶ 7. Fix Loop
-   │
-   ▼
-8. Unit Tests + Dual E2E (+ UI Check) ─▶ 9. Report(Code SHA) + Pitfalls + README ─▶ 10. Clean Gate & PR
+   ├──▶ [Express-Track: 0 DDL + Reused Auth/Gateway/Signing + <= 8 core files (< 600 LOC)]
+   │     1E. Spec-Express (L3+L4+Matrix 3-in-1, <= 200 lines) ─▶ Parallel Dev || QA Review ─▶ [Single Sign-Off] ──┐
+   │                                                                                                       │
+   └──▶ [Fast-Track: Standard/High-Compliance existing baseline]                                           │
+         1. L3 Spec (Lite/Full) ─▶ 2. Architect(Mode B) Review ─▶ [Sign-Off]                               │
+            │                                                                                              │
+            ▼                                                                                              │
+         3. Plan + QA Matrix ─▶ 4. Parallel Review (Dev || QA) ─▶ [Sign-Off] ──────────────────────────────┤
+                                                                                                           ▼
+                                                5. ATDD/TDD Coding ─▶ 6. Pulse/Pre-PR Diff Review ─▶ 7. Fix Loop
+                                                   │
+                                                   ▼
+                                                8. Unit Tests + Dual E2E (+ UI Check) ─▶ 9. Report(Code SHA) + Pitfalls + README ─▶ 10. Clean Gate & PR
 ```
 
 ## Quick Setup for New Repositories
@@ -43,8 +45,9 @@ Unified facade for the complete L1-to-Release AI software engineering closed-loo
 | Current Project State | Next Skill to Load | Blocking Gate Before Moving On |
 |---|---|---|
 | New 0-to-1 project, major baseline change, or L1 PRD / L2 Arch / storyboard prototype missing | `sop-prd-and-arch` | Isolated `prd-challenger` / `architect (Mode A)` reviews + **explicit user approval** |
-| L1/L2 ready (Fast-Track Phase 2+); phase Spec/API/DDL not frozen | `sop-spec-and-review` | `spec-lite` or `spec-full` chosen + `architect (Mode B)` review + **explicit user approval** |
-| Spec approved; Plan+Ledger or Testing Matrix missing | `sop-plan-and-qa-matrix` | Parallel Dev + QA isolated reviews + **explicit user approval** |
+| L1/L2 ready, **0 DDL + reused auth/gateway/signing infra + `<= 8` core files (`< 600` LOC)** and **not** a breaking API / core state-machine / un-idempotent external write | `sop-spec-and-review` (`Express-Track`: `../../templates/spec-express.md`) | Parallel Dev (`../../reviewers/senior-dev.md`) + QA (`../../reviewers/qa-sdet.md`) reviews + **1 user sign-off straight to TDD** |
+| L1/L2 ready (Fast-Track standard/high-compliance); phase Spec/API/DDL not frozen | `sop-spec-and-review` (`Lite` / `Full`) | `spec-lite` or `spec-full` chosen + `architect (Mode B)` review + **explicit user approval** |
+| Standard Spec approved (not Express); Plan+Ledger or Testing Matrix missing | `sop-plan-and-qa-matrix` | Parallel Dev + QA isolated reviews + **explicit user approval** |
 | Plan & Matrix approved; coding on feature branch | `sop-tdd-and-pulse-review` | Red->Green->Refactor + Pre-PR `PASS` + matrix P0/P1 check |
 | Code complete & reviewed; ready for E2E / release / postmortem | `sop-e2e-report-and-learn` | Full tests + E2E (+ UI check) + Pre-PR report/README/pitfalls bound to Code SHA |
 

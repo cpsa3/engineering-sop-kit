@@ -17,12 +17,31 @@ required_manifests = [
     kit_root / ".codex-plugin" / "plugin.json",
     kit_root / ".cursor-plugin" / "plugin.json",
 ]
+versions = set()
 for mf in required_manifests:
     if not mf.is_file():
         raise SystemExit(f"Missing manifest: {mf}")
     data = json.loads(mf.read_text(encoding="utf-8"))
     if data.get("name") != "engineering-sop-kit":
         raise SystemExit(f"Invalid manifest name in {mf}: {data.get('name')}")
+    if "version" in data:
+        versions.add(data["version"])
+if len(versions) != 1:
+    raise SystemExit(f"Version mismatch across plugin manifests: {sorted(versions)}")
+current_version = next(iter(versions))
+
+changelog = kit_root / "CHANGELOG.md"
+if not changelog.is_file():
+    raise SystemExit(f"Missing CHANGELOG.md: {changelog}")
+cl_text = changelog.read_text(encoding="utf-8")
+ver_header = re.search(rf"^## \[{re.escape(current_version)}\](?:\s|$)", cl_text, re.MULTILINE)
+if not ver_header:
+    raise SystemExit(f"CHANGELOG.md missing release note section for manifest version [{current_version}]")
+after_header = cl_text[ver_header.end():]
+next_header = re.search(r"^## \[", after_header, re.MULTILINE)
+section_body = (after_header[:next_header.start()] if next_header else after_header).strip()
+if len(section_body) < 40:
+    raise SystemExit(f"CHANGELOG.md section [{current_version}] appears empty or too short")
 
 required_reviewers = [
     "prd-challenger.md",
@@ -36,14 +55,20 @@ for rev in required_reviewers:
     if not p.is_file() or not p.read_text(encoding="utf-8").strip():
         raise SystemExit(f"Missing or empty reviewer checklist: {p}")
 
+diff_rev = (kit_root / "reviewers" / "fresh-context-diff.md").read_text(encoding="utf-8")
+for kw in ("内嵌核心测试核销简表", "参数化折叠"):
+    if kw not in diff_rev:
+        raise SystemExit(f"Reviewer fresh-context-diff.md missing required Express/folding keyword: {kw}")
+
 required_templates = {
     "project-sop.template.yaml": ["ui_guardrails", "e2e_track_a", "e2e_track_b"],
     "prd-mvp.md": ["验证假设", "全屏状态与出口矩阵", "自我质量稽核"],
     "arch-design.md": ["架构选型决策矩阵", "六层逻辑架构", "SSOT"],
-    "spec-full.md": ["策略装饰器", "物理 Test Vector", "影子模式"],
-    "spec-lite.md": ["动态降级开关清单", "Test Vector", "待拍板事项与回滚策略", "自我质量稽核"],
-    "plan-ledger.md": ["阶段目标与价值背景", "Test Cases", "编译与分阶段验证节点", "阶段完成标准"],
-    "testing-matrix.md": ["Given-When-Then", "双向核销记录"],
+    "spec-express.md": ["30秒人类拍板摘要卡", "增量契约", "核心测试核销简表", "阶段完成标准"],
+    "spec-full.md": ["30秒人类拍板摘要卡", "策略装饰器", "物理 Test Vector", "影子模式"],
+    "spec-lite.md": ["30秒人类拍板摘要卡", "动态降级开关清单", "Test Vector", "待拍板事项与回滚策略", "自我质量稽核"],
+    "plan-ledger.md": ["30秒人类拍板摘要卡", "阶段目标与价值背景", "Test Cases", "编译与分阶段验证节点", "阶段完成标准"],
+    "testing-matrix.md": ["参数化折叠", "Given-When-Then", "双向核销记录"],
     "e2e-report.md": ["390×844", "零横向溢出", "1280×800"],
     "pitfalls-handbook.md": ["落地日期", "深层根因", "终极防范与进化方案"],
 }
