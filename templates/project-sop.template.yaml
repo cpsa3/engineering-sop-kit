@@ -15,6 +15,7 @@ docs:
   phases_dir: "docs/phases"
   testing_dir: "docs/testing"
   guides_dir: "docs/guides"
+  reports_dir: "docs/reports"                     # 可选代码审核/MR 准入报告目录（老仓已有 docs/reviews/ 时自动沿用）
   pitfalls_file: "docs/guides/pitfalls-handbook.md"
   templates_dir: "docs/templates" # 按单文件本地优先扩展：本地存在对应模板时优先使用本地版，不存在时自动回退消费 sop-kit/templates/ 母版（新项目无需整包预拷）
 

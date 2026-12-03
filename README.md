@@ -1,13 +1,15 @@
 # Engineering SOP Kit
 
-[![Release](https://img.shields.io/badge/release-v1.1.0-blue.svg)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v1.2.0-blue.svg)](./CHANGELOG.md)
 [![Validate Kit](https://github.com/cpsa3/engineering-sop-kit/actions/workflows/validate.yml/badge.svg)](https://github.com/cpsa3/engineering-sop-kit/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Standard: agentskills.io](https://img.shields.io/badge/standard-agentskills.io-purple.svg)](https://agentskills.io)
 
-> **一核多壳 · 全生命周期 AI 研发闭环套件** — 融合标准化工程模板与多项目实战沉淀，为 **Google Antigravity**、**Claude Code**、**OpenAI Codex CLI** 与 **Cursor** 提供统一的渐进加载工程闭环：**L1 产品 PRD → L2 系统架构与原型 → 三档自适应阶段方案 (`Express` / `Lite` / `Full`) → L4 实现计划与参数化测试矩阵 → ATDD/TDD → 零历史脉冲 Diff 审查 → 双轨 E2E 门禁 → 矩阵销账报告 → PR 与错题飞轮进化**。
+> **一核多壳 · 全生命周期 AI 研发闭环套件** — 融合标准化工程模板与多项目实战沉淀，为 **Google Antigravity**、**Claude Code**、**OpenAI Codex CLI** 与 **Cursor** 提供统一的渐进加载工程闭环：**L1 产品 PRD → L2 系统架构与原型 → 三档自适应阶段方案 (`Express` / `Lite` / `Full`) → L4 实现计划与参数化测试矩阵 → ATDD/TDD → 零历史脉冲 Diff 审查 → 双轨 E2E 门禁 → 矩阵销账报告 → PR 与错题飞轮进化**（另内置零接入、跨仓即用的 **Gatekeeper 上线前 MR/分支四维准入审计**）。
 >
-> *A stack-agnostic, cross-tool AI software engineering closed-loop SOP kit built on the open [`agentskills.io`](https://agentskills.io) standard — featuring 6 progressive-disclosure skills, 5 fresh-context isolated reviewer checklists, and 10 domain-clean engineering templates.*
+> *A stack-agnostic, cross-tool AI software engineering closed-loop SOP kit built on the open [`agentskills.io`](https://agentskills.io) standard — featuring 7 progressive-disclosure skills, 6 fresh-context isolated reviewer checklists, and 11 domain-clean engineering templates.*
+
+**文档导航**：[📖 完整实战使用手册](./docs/user-guide.md) ｜ [🚀 团队推广与落地指南](./docs/team-rollout.md) ｜ [📦 最小接入样例](./examples/minimal-project/) ｜ [📝 版本演进 CHANGELOG](./CHANGELOG.md) ｜ [🤝 贡献指南](./CONTRIBUTING.md)
 
 ---
 
@@ -23,21 +25,23 @@ cd engineering-sop-kit
 
 ### 2. 一键挂载到本机 AI 编程工具
 
+先按需选择**零侵入按需体验**（`--mode skills`）或**完整工程闭环**（`--mode both`，仅在存在 `.sop-profile.yaml`、`0→1` 新仓或显式要求按 SOP 时激活，不打扰普通老仓）：
+
 ```bash
 # 先预演（不改磁盘），确认将创建的软链与 Claude 受控规则块
 ./scripts/install-links.sh --dry-run
 
-# 正式跨端挂载（Antigravity + Claude Code + Codex CLI + Cursor）
+# 选项 A：仅挂载 7 个按需触发 Skill（零侵入起步，适合先试用上线前 MR 审计）
+./scripts/install-links.sh --tool all --mode skills
+
+# 选项 B（推荐）：完整跨端挂载（Antigravity + Claude Code + Codex CLI + Cursor）
 ./scripts/install-links.sh --tool all --mode both
 ```
 
 <details>
-<summary>按需挂载、Claude 临时调试与一键卸载命令</summary>
+<summary>单工具挂载、四端生效验证、Claude 临时调试与安全卸载</summary>
 
 ```bash
-# 仅挂载 6 个按需触发 Skill（不注入全局常驻路由规则）
-./scripts/install-links.sh --tool all --mode skills
-
 # 仅针对单个宿主挂载（antigravity | claude | codex | cursor）
 ./scripts/install-links.sh --tool claude --mode both
 
@@ -49,16 +53,28 @@ claude --plugin-dir "$(pwd)"
 ./scripts/install-links.sh --tool all --mode both --uninstall
 ```
 
+- **挂载路径与生效自检**：Antigravity / T3 Code 查看 `~/.gemini/config/skills/`；Claude Code 查看 `~/.claude/skills/` 与 `~/.claude/CLAUDE.md` 受控块（或执行 `/skills`）；Codex CLI 查看 `~/.codex/skills/`；Cursor 查看 `~/.cursor/skills/`。详见 [完整实战使用手册](./docs/user-guide.md#一安装模式选型生效自检与升级卸载)。
+
 </details>
 
-### 3. 业务项目 30 秒接入（零模板拷贝）
+### 3. 业务项目 60 秒接入（零模板拷贝）
 
-参考完整最小样例 [`examples/minimal-project/`](./examples/minimal-project/)：
+参考完整最小样例 [`examples/minimal-project/`](./examples/minimal-project/)，两种方式二选一：
 
-1. **添加 `.sop-profile.yaml`**：从 [project-sop.template.yaml](./templates/project-sop.template.yaml) 复制到目标项目根目录，填入单测、双轨 E2E、隔离库及 `ui_guardrails`。
-2. **创建极薄项目规约**：根目录建 `AGENTS.md`（`30～50` 行，**只写**项目命令与业务/UI 红线，不抄通用 SOP），并配 1 行 `@AGENTS.md` 的 `CLAUDE.md`，实现四端共读同一真源。
-3. **单文件本地优先覆盖（可选）**：仅当需要定制某份模板时，在业务仓库 `docs/templates/` 放入同名文件即可单文件覆盖，其余自动继承套件母版。
-4. 直接向 AI 下达需求：新立项说“从 L1 PRD 开始规划新项目”；小增量改动说“按 Express-Track 评估并出方案”。
+- **一句话让 AI 自动生成（推荐）**：在目标仓库根目录打开 AI 工具，发送「`触发 sop-navigator 为当前仓库接入 engineering-sop-kit：只读扫描构建测试脚本与文档约定，生成 .sop-profile.yaml、30～50 行 AGENTS.md 与 @AGENTS.md 的 CLAUDE.md 草案供我确认`」。
+- **手工复制最小样例**：复制 [project-sop.template.yaml](./templates/project-sop.template.yaml) 为 `.sop-profile.yaml`（填入单测、双轨 E2E、`reports_dir` 与 `ui_guardrails`），建极薄 `AGENTS.md`（`30～50` 行）＋ 1 行 `@AGENTS.md` 的 `CLAUDE.md`。仅当需要定制某份模板时，才在业务仓 `docs/templates/` 放入同名文件实现**单文件本地优先覆盖**。
+
+### 4. 高频场景速查表（直接对 AI 这么说）
+
+| 你要做什么 | 适用模式 / Skill | 直接复制这句话对 AI 说 |
+|---|---|---|
+| **存量老项目接入 SOP** | `sop-navigator` | `触发 sop-navigator 扫描当前仓库脚本与栈信息，帮我初始化 .sop-profile.yaml、薄版 AGENTS.md 和 CLAUDE.md` |
+| **0→1 新立项 / 大重构** | `Full-Track` (`sop-prd-and-arch`) | `这是一个 0→1 新项目，请按 L1 PRD（Step 0A）先与我澄清指标边界并起草方案` |
+| **日常小增量功能/接口** | `Express-Track` (`sop-spec-and-review`) | `基于现有鉴权与网关新增 XXX 功能，请按 Express-Track 出三合一轻量方案并双审后给我拍板` |
+| **建表/复杂协议/全流程迭代** | `Fast-Track` (`L3`→`L4`→`TDD`→`E2E`) | `启动 Phase X『XXX』，按 Fast-Track 从 L3 技术方案开始规划并过架构师隔离审阅` |
+| **零接入上线前 MR 审计** | `Gatekeeper` (`sop-mr-release-audit`) | `用 sop-mr-release-audit 审核 <分支名> 对比 master 的上线准入风险`（大变更可加 `深审`） |
+
+> 💡 更多完整对话剧本、四要素汇报卡解读与 FAQ 见 [📖 完整实战使用手册](./docs/user-guide.md)；如何在团队渐进落地（`--mode skills` 破冰 → 试点仓 → 错题飞轮 ＋ 研发群启动公告模板）见 [🚀 团队推广与工程治理指南](./docs/team-rollout.md)。
 
 ---
 
@@ -77,7 +93,7 @@ claude --plugin-dir "$(pwd)"
 
 | 设计理念 | 核心解决的问题 | 本套件中的工程实现 |
 |---|---|---|
-| **1. 一核多壳与渐进式披露**<br>*Progressive Disclosure* | 常驻规则过长会挤占上下文预算、稀释注意力 | 常驻路由 `rules/AGENTS.md` 严控在 `20` 行内且仅在存在 `.sop-profile.yaml` 时激活；`6` 个正交 `SKILL.md` 与 `10` 套模板仅在抵达对应阶段时懒加载，单 Skill 正文 `< 60` 行；多工具共享同一实体目录软链。 |
+| **1. 一核多壳与渐进式披露**<br>*Progressive Disclosure* | 常驻规则过长会挤占上下文预算、稀释注意力 | 常驻路由 `rules/AGENTS.md` 严控在 `20` 行内且仅在存在 `.sop-profile.yaml` 时激活（`sop-mr-release-audit` 支持零接入按需独立触发）；`7` 个正交 `SKILL.md` 与 `11` 套模板仅在抵达对应阶段时懒加载，单 Skill 正文 `< 60` 行；多工具共享同一实体目录软链。 |
 | **2. 零历史对抗制衡**<br>*Fresh-Context Maker-Checker* | 消灭同一推理上下文里的确认偏误 | 产品、架构、计划、测试矩阵与增量 Diff 全部由**不继承起草/调试历史的隔离 Subagent** 对照 `reviewers/*.md` 审核；严格限制每关 **1 轮自动修补封顶**，避免无限内耗；受工作区沙箱限制时由主 Agent 预读清单内联 Prompt。 |
 | **3. 人机读写分离与 Delta 引用**<br>*Human Cockpit vs AI Anchor* | 既要给 AI 精确契约防漂移，又不能淹没人类决策视线 | 首屏强制置顶 **30 秒人类拍板摘要卡**（体量温度计 ＋ 3 句话方案 ＋ 排雷 ＋ 前置取舍）；黄金 JSON 与 Test Vector 折叠入 `<details>`；已有定稿上游接口说明书时采用**路径指针 ＋ Delta 差异表**，严禁整篇重抄。 |
 | **4. 三轨自适应风险分级**<br>*Express / Fast / Full Routing* | 让流程仪式感严格匹配改动爆炸半径 | 依变更风险自动分流至 `Full-Track`（0→1 立项）、`Fast-Track`（标准 `Lite` / 高合规 `Full`）与 `Express-Track`（0 DDL ＋ 复用基建 ＋ `<= 8` 文件，三合一短文档 **1 次拍板直通 TDD**，并配高危负向一票升档守卫）。 |
@@ -97,19 +113,20 @@ flowchart TB
         CDX["Codex CLI & Cursor\n(openai.yaml + plugin.json)"]
     end
 
-    subgraph L2["2. 渐进编排内核层 (6 个正交 agentskills.io Skill)"]
+    subgraph L2["2. 渐进编排内核层 (7 个正交 agentskills.io Skill)"]
         NAV["sop-navigator\n阶段识别与三轨路由"] --> PRD["sop-prd-and-arch\nL1 PRD + L2 架构/原型"]
         NAV --> SPEC["sop-spec-and-review\nExpress 三合一 / Lite / Full"]
         SPEC --> PLAN["sop-plan-and-qa-matrix\nL4 计划台账 + 参数化矩阵"]
         SPEC -->|"Express 单门禁直通"| TDD["sop-tdd-and-pulse-review\n分支 TDD + 脉冲 Diff 审"]
         PLAN --> TDD
         TDD --> E2E["sop-e2e-report-and-learn\n双轨 E2E + 报告 + 真坑沉淀"]
+        MRA["sop-mr-release-audit\n零接入上线前 MR 准入审计"]
     end
 
-    subgraph L3["3. 对抗检查与文档资产层 (5 Reviewers · 10 Templates · Scripts)"]
-        REV["零历史隔离审阅清单\nprd-challenger / architect / senior-dev / qa-sdet / diff"]
-        TPL["10 套去业务化标准模板\n(本地 docs/templates/ 单文件优先覆盖)"]
-        CHK["validate-kit.sh / install-links.sh\n版本+CHANGELOG门禁 · 跨端挂载与卸载"]
+    subgraph L3["3. 对抗检查与文档资产层 (6 Reviewers · 11 Templates · Scripts)"]
+        REV["零历史隔离审阅清单\nprd-challenger / architect / senior-dev / qa-sdet / diff / gatekeeper"]
+        TPL["11 套去业务化标准模板\n(本地 docs/templates/ 单文件优先覆盖)"]
+        CHK["validate-kit.sh / install-links.sh / mr-audit-preflight.sh\n版本+校验门禁 · 跨端挂载 · 零信任预检"]
     end
 
     subgraph L4["4. 目标业务仓库解耦层 (Target Repo Boundary)"]
@@ -162,28 +179,32 @@ flowchart LR
 | **Step 3～4 · 计划与矩阵** | `Fast-Track`：`Lite`/`Full` 方案拍板后 | `sop-plan-and-qa-matrix` | `senior-dev` `||` `qa-sdet` | `docs/phases/*/YYYY-MM-DD-PhaseX-功能实现计划.md`（含台账）＋ `docs/testing/*-测试用例矩阵.md`（参数化折叠）＋ `docs/README.md` | 双路审阅清零 ＋ 用户冻结 |
 | **Step 5～7 · 编码与脉冲审** | 特性分支 `feature/*` | `sop-tdd-and-pulse-review` | `fresh-context-diff` | 原子 Red→Green→Refactor 提交 ＋ 实时更新计划台账/矩阵状态 | 边界/高危/Pre-PR `PASS` |
 | **Step 8～10 · 验收与 PR** | 代码收口准备交付 | `sop-e2e-report-and-learn` | — | 绑定最终 `Code SHA` 的 `E2E 自动化验证报告` ＋ `pitfalls-handbook.md` 真坑 ＋ `README.md` 同步 ＋ 中文 PR | 全量单测＋双轨 E2E 全绿 |
+| **Gatekeeper · 上线前 MR 审计** | 他人分支/MR/PR 准入把关（支持无 `.sop-profile.yaml` 老仓） | `sop-mr-release-audit` | `mr-release-gatekeeper` | `docs/{reviews,reports}/YYYY-MM-DD-<slug>-review.md`（金字塔 + 第一性原理 + 奥卡姆精炼报告） | 双口径预检 + 坑点照射 + 四维 P0/P1 核验 |
 
 ---
 
 ## 五、目录结构与维护规范
 
-### 1. 目录树（`6 Skills · 5 Reviewers · 10 Templates`）
+### 1. 目录树（`7 Skills · 6 Reviewers · 11 Templates`）
 
 ```text
 engineering-sop-kit/
 ├── plugin.json                     # Antigravity 原生插件清单
-├── .claude-plugin/plugin.json      # Claude Code 插件清单 (version: 1.1.0)
-├── .codex-plugin/plugin.json       # OpenAI Codex CLI 插件清单 (version: 1.1.0)
-├── .cursor-plugin/plugin.json      # Cursor 插件清单 (version: 1.1.0)
+├── .claude-plugin/plugin.json      # Claude Code 插件清单 (version: 1.2.0)
+├── .codex-plugin/plugin.json       # OpenAI Codex CLI 插件清单 (version: 1.2.0)
+├── .cursor-plugin/plugin.json      # Cursor 插件清单 (version: 1.2.0)
 ├── .github/workflows/validate.yml  # GitHub Actions 自动化结构与脚本校验 CI
 ├── CHANGELOG.md                    # 演进 Release Note（与清单 version 强绑定）
 ├── CONTRIBUTING.md                 # 贡献与设计红线指南
 ├── LICENSE                         # MIT 开源协议
 ├── AGENTS.md                       # 跨工具通用七条工程红线（含只读先诊、真实探针、文档与收口契约）
 ├── rules/AGENTS.md                 # Antigravity 插件与 Claude Code 全局受控规则块
-├── skills/                         # 6 个开放标准模块化 Skill（含 agents/openai.yaml）
-├── reviewers/                      # 5 位零历史隔离审阅专家检查清单
-├── templates/                      # 10 套技术栈无关模板
+├── docs/                           # 面向人类团队与开源用户的实战文档（不注入 AI 全局规则）
+│   ├── user-guide.md               # 完整实战使用手册（安装自检 / 老仓接入 / 五大场景剧本 / FAQ）
+│   └── team-rollout.md             # 团队推广与工程治理指南（四周渐进路线图 / 内网托管 / 启动公告模板）
+├── skills/                         # 7 个开放标准模块化 Skill（含 agents/openai.yaml）
+├── reviewers/                      # 6 位零历史隔离审阅专家检查清单
+├── templates/                      # 11 套技术栈无关模板
 │   ├── project-sop.template.yaml   # 项目栈画像（单测/E2E/隔离库/视口/ui_guardrails）
 │   ├── prd-mvp.md                  # L1 产品方案设计模板（全屏线框 + H1～H3 假设）
 │   ├── arch-design.md              # L2 系统架构模板（ADR 矩阵 + 6层拓扑 + Day-1 租户）
@@ -193,11 +214,13 @@ engineering-sop-kit/
 │   ├── plan-ledger.md              # L4 计划与台账合一模板（含 TL;DR 温度计/验证节点/Exit）
 │   ├── testing-matrix.md           # ATDD 参数化折叠测试用例矩阵与双向核销记录模板
 │   ├── e2e-report.md               # 双轨 E2E 验收与矩阵双向核销报告模板
-│   └── pitfalls-handbook.md        # 五段式双层进化错题本模板
+│   ├── pitfalls-handbook.md        # 五段式双层进化错题本模板
+│   └── mr-release-audit-report.md  # 上线前 MR/分支四维准入审核报告模板（无主观打分·按角色分组清单）
 ├── examples/
 │   └── minimal-project/            # 最小接入样例（.sop-profile.yaml + 薄版 AGENTS.md + Express 范例）
 └── scripts/
     ├── install-links.sh            # 跨工具挂载与卸载脚本（skills 软链 + Claude 内联受控块同步）
+    ├── mr-audit-preflight.sh       # 上线前 MR 审计只读预检脚本（双口径 Diff + 高危雷达 + 坑点探测）
     └── validate-kit.sh             # 全量校验（清单版本、CHANGELOG、模板章、相对路径、~ 防线）
 ```
 

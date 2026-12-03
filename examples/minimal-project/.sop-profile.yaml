@@ -15,6 +15,7 @@ docs:
   phases_dir: "docs/phases"
   testing_dir: "docs/testing"
   guides_dir: "docs/guides"
+  reports_dir: "docs/reports"
   pitfalls_file: "docs/guides/pitfalls-handbook.md"
   templates_dir: "docs/templates"
 

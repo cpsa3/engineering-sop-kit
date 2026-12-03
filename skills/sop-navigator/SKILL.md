@@ -50,6 +50,7 @@ Unified facade for the complete L1-to-Release AI software engineering closed-loo
 | Standard Spec approved (not Express); Plan+Ledger or Testing Matrix missing | `sop-plan-and-qa-matrix` | Parallel Dev + QA isolated reviews + **explicit user approval** |
 | Plan & Matrix approved; coding on feature branch | `sop-tdd-and-pulse-review` | Red->Green->Refactor + Pre-PR `PASS` + matrix P0/P1 check |
 | Code complete & reviewed; ready for E2E / release / postmortem | `sop-e2e-report-and-learn` | Full tests + E2E (+ UI check) + Pre-PR report/README/pitfalls bound to Code SHA |
+| Auditing someone else's branch/MR/PR diff before production release (with or without .sop-profile.yaml) | `sop-mr-release-audit` | Zero-trust two-dot/three-dot preflight + 4-lens (Dev/Arch/QA/SRE) Go/No-Go report |
 
 ## Non-Negotiable Guardrails
 

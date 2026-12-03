@@ -1,6 +1,6 @@
 ---
 name: sop-tdd-and-pulse-review
-description: Use when implementing approved tasks on a feature branch or hitting cross-boundary, high-risk, volume, or pre-PR code review checkpoints.
+description: Use when implementing approved SOP tasks on your own feature branch via ATDD/TDD or hitting in-loop cross-boundary, high-risk, volume, or pre-PR self-review checkpoints against a frozen Spec and Testing Matrix.
 ---
 
 # ATDD/TDD Coding & Adaptive Pulse Diff Review (Steps 5–7)

@@ -1,6 +1,6 @@
 # Engineering Closed-Loop SOP (跨工具 AI 研发闭环规约)
 
-> 本规则适用于所有接入 `engineering-sop-kit` 的工程项目，保持极简红线；全生命周期（L1 PRD → L2 系统架构与原型 → L3 阶段 Spec → L4 计划与左移测试 → TDD 编码 → E2E 验收与沉淀）均已内聚于本套件的 6 个渐进加载 `sop-*` Skill 中，无需分散切换其他规范套件。
+> 本规则适用于所有接入 `engineering-sop-kit` 的工程项目，保持极简红线；全生命周期（L1 PRD → L2 系统架构与原型 → L3 阶段 Spec → L4 计划与左移测试 → TDD 编码 → E2E 验收与沉淀）均已内聚于本套件的 7 个渐进加载 `sop-*` Skill 中，无需分散切换其他规范套件（另提供零接入只读 `sop-mr-release-audit` 承接上线前 MR/分支准入审计）。
 
 ## 1. 上下游全周期定位（自适应 Full-Track / Fast-Track）
 
@@ -41,7 +41,7 @@
 | `docs/phases/` | 各阶段实现计划与技术方案（如 `phase1-mvp-core/YYYY-MM-DD-Phase1-功能实现计划.md`） |
 | `docs/testing/` | 测试方案、评测集、测试用例矩阵、自动化验证报告 |
 | `docs/guides/` | 部署指南、对接指南、操作手册、开发踩坑教训与经验进化手册 |
-| `docs/reports/` | 代码审核、兼容性核查、现状盘点 |
+| `docs/reports/` | 代码审核、兼容性核查、现状盘点（如目标老仓已存在 `docs/reviews/`，MR 审核报告自适应沿用） |
 | `docs/assets/` | 统一资源（`prototypes/` 可点击 HTML 原型、`screenshots/` 真机或 E2E DOM 截图） |
 | `docs/data/` | 预置规范库、热词表、CSV/JSON/SQL 数据文件 |
 | `docs/templates/` | 项目级重用模板文件（统一使用 `中文名模板.md` 或对应文件名命名，无需日期前缀） |

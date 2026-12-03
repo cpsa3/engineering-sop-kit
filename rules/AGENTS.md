@@ -5,7 +5,7 @@ description: Global routing and closed-loop SOP guardrails for engineering-sop-k
 
 # Engineering SOP Kit Active Rules
 
-仅当工作区存在 `.sop-profile.yaml`（已接入 `engineering-sop-kit`），或在空仓库发起 **0→1 新建工程**、或用户明确要求按 SOP 执行时，激活 `sop-navigator` 并按阶段渐进读取对应 `sop-*` Skill（**严禁在未接入 `.sop-profile.yaml` 的存量项目或轻量 Demo 中强行套用重流程**）：
+仅当工作区存在 `.sop-profile.yaml`（已接入 `engineering-sop-kit`），或在空仓库发起 **0→1 新建工程**、或用户明确要求按 SOP 执行时，激活 `sop-navigator` 并按阶段渐进读取对应 `sop-*` Skill（**严禁在未接入 `.sop-profile.yaml` 的存量项目或轻量 Demo 中强行套用重流程**；例外：`sop-mr-release-audit` 为零接入只读审阅 Skill，可在任意存量 Git 仓库按需独立触发上线前 MR/分支准入审计）：
 
 1. **统一三档路由、文档分层与模板本地优先覆盖**：激活 `sop-navigator`。`0→1` 立项/重大重构走 `sop-prd-and-arch`（L1/L2）；已有基线的小增量改动（`0 DDL ＋ 复用既有鉴权/网关/签名基建 ＋ <= 8 核心文件 / < 600 行`，且非破坏性公开 API / 核心计费或状态机重构 / 无幂等外部写操作）直接走 `Express-Track`（`spec-express.md` 三合一短文档 `<= 200` 行，经研发+QA 并行审阅后**单次拍板直通分支 TDD**）；其余标准/高合规迭代走 `sop-spec-and-review`（`Lite`/`Full`）→ `sop-plan-and-qa-matrix`。方案/计划首屏置顶 `30秒人类拍板摘要卡`，已有上游说明书时仅引路径 ＋ 写 Delta 差异表（大段报文收 `<details>` 折叠），测试矩阵对同构枚举/错误码推行**参数化折叠**。接入新项目仅需 `.sop-profile.yaml` ＋ 薄版根目录 `AGENTS.md` ＋ `1` 行 `@AGENTS.md` 的 `CLAUDE.md`，**严禁把通用 SOP 抄进项目文档**；业务与设计 Markdown 统一 `YYYY-MM-DD-中文名.md` 归档于 `docs/{design,phases,testing,guides,reports,assets,data}`，`docs/templates/` 按**单文件本地优先**覆盖。
 2. **设计先出方案、阶段交付物清单汇报 ＆ 防模糊确认**：收到「设计 / 方案 / 规划 / 怎么做 / 给思路」等请求时，必须先描述界面布局、交互逻辑、数据模型与技术路径，并经**零草拟历史上下文的只读隔离 Subagent**（对照 `reviewers/*.md`；若 Subagent 受工作区沙箱限制，须由主 Agent 预读清单与外部契约片段并内联进 Prompt，只传工作区内路径）审阅（严格 `1` 轮封顶）。每个阶段完成或停在人工拍板门禁时，必须固定输出紧凑「四要素阶段收口汇报卡」（**交付物清单表**含链接/角色/摘要/状态 ＋ **审阅与门禁结论** ＋ **待拍板取舍** ＋ **下一阶段入口**，不复述正文），获用户**明确拍板**（如「确认」「按这个做」）后方可改代码或提交 Commit；**「嗯 / 好 / 了解 / 你看着办」等模糊确认绝不视为动手授权**。

@@ -4,6 +4,7 @@ set -euo pipefail
 KIT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 python3 - "$KIT_ROOT" <<'PY'
+import os
 import json
 import pathlib
 import re
@@ -49,6 +50,7 @@ required_reviewers = [
     "senior-dev.md",
     "qa-sdet.md",
     "fresh-context-diff.md",
+    "mr-release-gatekeeper.md",
 ]
 for rev in required_reviewers:
     p = kit_root / "reviewers" / rev
@@ -59,6 +61,11 @@ diff_rev = (kit_root / "reviewers" / "fresh-context-diff.md").read_text(encoding
 for kw in ("内嵌核心测试核销简表", "参数化折叠"):
     if kw not in diff_rev:
         raise SystemExit(f"Reviewer fresh-context-diff.md missing required Express/folding keyword: {kw}")
+
+gatekeeper_rev = (kit_root / "reviewers" / "mr-release-gatekeeper.md").read_text(encoding="utf-8")
+for kw in ("零信任铁律", "Pitfall Cross-Check", "Two-Dot"):
+    if kw not in gatekeeper_rev:
+        raise SystemExit(f"Reviewer mr-release-gatekeeper.md missing required keyword: {kw}")
 
 required_templates = {
     "project-sop.template.yaml": ["ui_guardrails", "e2e_track_a", "e2e_track_b"],
@@ -71,6 +78,7 @@ required_templates = {
     "testing-matrix.md": ["参数化折叠", "Given-When-Then", "双向核销记录"],
     "e2e-report.md": ["390×844", "零横向溢出", "1280×800"],
     "pitfalls-handbook.md": ["落地日期", "深层根因", "终极防范与进化方案"],
+    "mr-release-audit-report.md": ["准入裁决", "共性根因", "问题清单与修改建议", "上线前核对清单"],
 }
 legacy_leak_terms = ["FIRE_REGULATION", "t_plan_peril", "患处照片", "红包/重复提交"]
 for tpl, keywords in required_templates.items():
@@ -96,8 +104,12 @@ for spec_tpl in ("spec-lite.md", "spec-full.md"):
 
 skills_dir = kit_root / "skills"
 skill_dirs = sorted(p for p in skills_dir.iterdir() if p.is_dir())
-if len(skill_dirs) != 6:
-    raise SystemExit(f"Expected 6 modular SOP skills, found {len(skill_dirs)}")
+if len(skill_dirs) != 7:
+    raise SystemExit(f"Expected 7 modular SOP skills, found {len(skill_dirs)}")
+
+preflight_script = kit_root / "scripts" / "mr-audit-preflight.sh"
+if not preflight_script.is_file() or not os.access(preflight_script, os.X_OK):
+    raise SystemExit(f"Missing or non-executable script: {preflight_script}")
 
 name_pattern = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$")
 

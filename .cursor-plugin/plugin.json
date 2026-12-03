@@ -1,7 +1,7 @@
 {
   "name": "engineering-sop-kit",
-  "version": "1.1.0",
-  "description": "Cross-tool AI software engineering closed-loop SOP kit with modular skills, isolated reviewer roles, and stack-agnostic templates.",
+  "version": "1.2.0",
+  "description": "Cross-tool AI software engineering closed-loop SOP kit with modular skills, isolated reviewer roles, stack-agnostic templates, and pre-release MR audit.",
   "author": "cpsa3",
   "license": "MIT",
   "repository": "https://github.com/cpsa3/engineering-sop-kit"

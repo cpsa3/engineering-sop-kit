@@ -1,0 +1,4 @@
+interface:
+  display_name: "上线前 MR / 分支准入审计"
+  short_description: "零信任双口径 Diff 预检 + 历史坑点照射 + 研发/架构/质量/运维四维审核，产出金字塔/第一性原理/奥卡姆精炼落盘报告"
+  default_prompt: "使用 $sop-mr-release-audit 从研发、架构、质量和运维四个维度对目标分支/MR 做上线前准入审计，交叉核对历史踩坑并落盘精炼审核报告。"

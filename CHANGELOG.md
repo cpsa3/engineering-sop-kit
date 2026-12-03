@@ -5,6 +5,30 @@
 
 ---
 
+## [1.2.0] - 2026-12-03
+
+### Why（演进背景与解决痛点）
+1. **补齐 Gatekeeper（发布守门人）闭环**：既有 6 个 Skill 完整覆盖了 Maker（自研分支从 0 到 1 建设）内循环，但面对**零接入 `.sop-profile.yaml` 的存量老仓**或**他人分支/MR 上线前多维准入审查**时，仍需人工反复口述审查角度、第一性原理/奥卡姆剃刀要求及报告产出结构。
+2. **消除“轻信变更清单”与“测试假绿”盲区**：仅看分支三点 Diff 或作者自述清单，容易遗漏主干已上线热修被回滚（两点基线漂移）、无索引大表全表扫雪崩、Mock 默认值掩盖的不变量破坏等高危隐患。
+
+### Added
+- **新增第 7 个正交独立 Skill `sop-mr-release-audit`**：[skills/sop-mr-release-audit/SKILL.md](./skills/sop-mr-release-audit/SKILL.md)（+ `agents/openai.yaml`），支持在任意 Git 仓库（含无 `.sop-profile.yaml` 老仓）**Zero-Bootstrap 独立触发**，自适应分流 `Standard`（单核把关）与 `Deep`（`Dev+Arch || QA+SRE` 双轨并行深审；Deep 档由主控预采并内联 CLI 事实与外部清单，避免子代理沙箱超时）。
+- **新增第 6 份零信任审阅清单**：[reviewers/mr-release-gatekeeper.md](./reviewers/mr-release-gatekeeper.md)，固化双口径 Git 事实核验、历史坑点交叉照射（Pitfall Cross-Check）、研发/架构/质量/运维四维审阅、假绿识别与 P0/P1/P2 准入红线。
+- **新增第 11 套协作友好型精炼报告母版**：[templates/mr-release-audit-report.md](./templates/mr-release-audit-report.md)，隐性遵循金字塔结论前置、第一性原理根因收敛（`<= 3` 条）与奥卡姆剃刀减法，去除主观百分制打分与术语化标题，采用 `ClassName#method:line` 锚点、`<details>` 可复制 SQL 块及按研发/运维/观测角色分组的上线前核对清单。
+- **新增确定性只读预检脚本**：[scripts/mr-audit-preflight.sh](./scripts/mr-audit-preflight.sh)，一键采集精确 SHA、两点基线回归漂移、三点净改动规模、高危信号雷达（SQL/DDL、Query/Mapper、Auth/Controller、Deps/Config、Tests）及仓库既有事故库/目录探测。
+- **新增面向全套件与团队落地的实战文档体系**：新增 [docs/user-guide.md](./docs/user-guide.md)（全套 7 Skill 实战使用手册，含四端安装自检、老项目 60 秒接入、五大场景对话剧本与交互契约 FAQ）与 [docs/team-rollout.md](./docs/team-rollout.md)（四周渐进式团队推广路线图、内网托管建议、三层治理边界与研发群启动公告模板），升级 [README.md](./README.md) 补充 5 大高频场景速查表，并同步补全 [examples/minimal-project/](./examples/minimal-project/) 配置与演示口令。
+
+### Changed
+- **触发语义与全局路由互斥消歧**：收紧 [sop-tdd-and-pulse-review](./skills/sop-tdd-and-pulse-review/SKILL.md) `description` 锚定自研分支 TDD 内循环；在 [sop-navigator](./skills/sop-navigator/SKILL.md)、[AGENTS.md](./AGENTS.md) 与 [rules/AGENTS.md](./rules/AGENTS.md) 显式增加 `sop-mr-release-audit` 路由与零接入豁免（不破坏存量仓防打扰红线）。
+- **目录与配置模板自适应兼容**：[templates/project-sop.template.yaml](./templates/project-sop.template.yaml) 新增可选 `docs.reports_dir`，并在老仓已有 `docs/reviews/` 时自适应沿用。
+- **校验门禁与 CI 同步升级**：[scripts/validate-kit.sh](./scripts/validate-kit.sh) 与 [.github/workflows/validate.yml](./.github/workflows/validate.yml) 升级为校验 `7 skills / 6 reviewers / 11 templates` 及 `mr-audit-preflight.sh` 语法/可执行权限。
+
+### Sync & Compatibility（兼容与升级动作）
+- **完全向后兼容**：既有 6 个 Skill、`.sop-profile.yaml` 与 `v1.1.0` 模板/脚本无需改造。
+- **跨端同步命令**：拉取升级后执行 `./scripts/validate-kit.sh && ./scripts/install-links.sh --tool all --mode both` 即可完成四端挂载与 Claude 受控规则块同步。
+
+---
+
 ## [1.1.0] - 2026-11-26
 
 ### Why（演进背景与解决痛点）
