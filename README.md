@@ -164,69 +164,20 @@ claude --plugin-dir "$(pwd)"
 
 左侧覆盖从立项到发版的三轨自研闭环，右侧独立承接零接入 MR 上线准入审计：
 
-```mermaid
-flowchart TB
-    subgraph MAKER["Maker 自研闭环（Full / Express / Fast 三轨汇合）"]
-        direction TB
-        F0["0A L1 PRD → prd-challenger<br/>0B L2 架构 + 原型 → architect(Mode A)"]
-        EX["Express-Track（0 DDL / <=8 文件）<br/>1E 三合一短方案 <=200行 → Dev/QA 并行双审"]
-        FT["Fast-Track（标准 / 高合规）<br/>1～2 L3 Spec(Lite/Full) → 3～4 Plan + 参数化矩阵"]
-        TDD["5～7 ATDD/TDD (Red→Green→Refactor)<br/>+ 边界/高危/Pre-PR 隔离脉冲 Diff 审"]
-        E2E["8～10 全量单测 + 双轨 E2E (UI 截图目检)<br/>+ Code SHA 报告 + 真坑沉淀 + 中文 PR"]
-
-        F0 -->|"小增量单门禁"| EX
-        F0 -->|"常规/建表迭代"| FT
-        EX -->|"单次拍板直通"| TDD
-        FT -->|"冻结计划与矩阵"| TDD
-        TDD --> E2E
-    end
-
-    subgraph GATE["Gatekeeper 独立审计（零接入老仓即用）"]
-        direction TB
-        G1["双口径只读预检<br/>mr-audit-preflight.sh<br/>(两点漂移 + 三点规模 + 风险雷达)"]
-        G2["历史坑点交叉照射<br/>+ 四维盲审 (Standard / Deep 双轨)<br/>Dev × Arch × QA × SRE-Ops"]
-        G3["产出精炼准入报告<br/>docs/reviews/ 或 docs/reports/<br/>Go / Conditional No-Go 裁决"]
-
-        G1 --> G2 --> G3
-    end
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/workflow-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/workflow-light.svg" />
+  <img src="./docs/assets/workflow-light.svg" alt="Engineering SOP Kit 闭环工作流总览（含独立上线审计支线）" width="100%" />
+</picture>
 
 <details>
 <summary>展开查看：系统四层正交解耦架构图</summary>
 
-```mermaid
-flowchart TB
-    subgraph L1["1. 多宿主适配壳层 (Multi-Host Shells)"]
-        AGY["Antigravity / T3 Code<br/>(skills + rules/AGENTS.md)"]
-        CLD["Claude Code<br/>(.claude-plugin + CLAUDE.md 内联块)"]
-        CDX["Codex CLI & Cursor<br/>(openai.yaml + plugin.json)"]
-    end
-
-    subgraph L2["2. 渐进编排内核层 (7 个正交 agentskills.io Skill)"]
-        NAV["sop-navigator<br/>阶段识别与三轨路由"] --> PRD["sop-prd-and-arch<br/>L1 PRD + L2 架构/原型"]
-        NAV --> SPEC["sop-spec-and-review<br/>Express 三合一 / Lite / Full"]
-        SPEC --> PLAN["sop-plan-and-qa-matrix<br/>L4 计划台账 + 参数化矩阵"]
-        SPEC -->|"Express 单门禁直通"| TDD["sop-tdd-and-pulse-review<br/>分支 TDD + 脉冲 Diff 审"]
-        PLAN --> TDD
-        TDD --> E2E["sop-e2e-report-and-learn<br/>双轨 E2E + 报告 + 真坑沉淀"]
-        MRA["sop-mr-release-audit<br/>零接入上线前 MR 准入审计"]
-    end
-
-    subgraph L3["3. 对抗检查与文档资产层 (6 Reviewers · 11 Templates · 3 Scripts)"]
-        REV["零历史隔离审阅清单<br/>prd-challenger / architect / senior-dev / qa-sdet / diff / gatekeeper"]
-        TPL["11 套去业务化标准模板<br/>(支持业务仓 docs/templates/ 单文件优先覆盖)"]
-        CHK["validate-kit.sh / install-links.sh / mr-audit-preflight.sh<br/>版本+校验门禁 · 跨端挂载 · 零信任预检"]
-    end
-
-    subgraph L4["4. 目标业务仓库解耦层 (Target Repo Boundary)"]
-        PROF[".sop-profile.yaml<br/>命令 / 隔离库 / 双视口 / UI 守卫"]
-        THIN["薄版 AGENTS.md + CLAUDE.md(@AGENTS.md)<br/>仅放构建命令与领域底线"]
-    end
-
-    L1 -->|"按需激活"| L2
-    L2 -->|"加载与隔离派发"| L3
-    L2 -.->|"读取栈参数与本地覆写"| L4
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/architecture-light.svg" />
+  <img src="./docs/assets/architecture-light.svg" alt="Engineering SOP Kit 系统四层正交解耦架构图" width="100%" />
+</picture>
 
 </details>
 
@@ -275,8 +226,10 @@ engineering-sop-kit/
 ├── AGENTS.md                       # 跨工具通用七条工程红线（含只读先诊、真实探针、文档与收口契约）
 ├── rules/AGENTS.md                 # Antigravity 插件与 Claude Code 全局受控规则块
 ├── docs/                           # 面向人类团队与开源用户的实战文档（不注入 AI 全局规则）
-│   ├── assets/banner-light.svg     # 浅色主题矢量 Banner
-│   ├── assets/banner-dark.svg      # 深色主题矢量 Banner
+│   ├── assets/                     # 明暗自适应矢量视觉资产（Banner / 工作流 / 架构图）
+│   │   ├── banner-{light,dark}.svg
+│   │   ├── workflow-{light,dark}.svg
+│   │   └── architecture-{light,dark}.svg
 │   ├── user-guide.md               # 完整实战使用手册（安装自检 / 老仓接入 / 五大场景剧本 / FAQ）
 │   └── team-rollout.md             # 团队推广与工程治理指南（四周渐进路线图 / 内网托管 / 启动公告模板）
 ├── skills/                         # 7 个开放标准模块化 Skill（含 agents/openai.yaml）
