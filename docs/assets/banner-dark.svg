@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 176" width="880" height="176" role="img" aria-labelledby="title desc">
+  <title id="title">Engineering SOP Kit</title>
+  <desc id="desc">Reviewable, Test-First, Traceable AI Software Engineering</desc>
+  <defs>
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="55%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="accent-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <pattern id="dots-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.55" />
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="174" rx="16" fill="url(#bg-dark)" stroke="#30363D" stroke-width="1.5" />
+  <rect x="1" y="1" width="878" height="174" rx="16" fill="url(#dots-dark)" />
+  <rect x="1" y="28" width="4" height="120" rx="2" fill="url(#accent-dark)" />
+
+  <!-- Left geometric closed-loop & gate mark -->
+  <g transform="translate(52, 46)">
+    <rect x="0" y="0" width="84" height="84" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1.5" />
+    <path d="M 24 42 A 18 18 0 1 1 42 60" fill="none" stroke="#60A5FA" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 60 42 A 18 18 0 0 1 42 60" fill="none" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" />
+    <polygon points="42,20 48,25 42,29" fill="#60A5FA" />
+    <path d="M 32 42 L 39 49 L 53 35" fill="none" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="24" cy="42" r="3" fill="#60A5FA" />
+    <circle cx="60" cy="42" r="3" fill="#34D399" />
+  </g>
+
+  <!-- Right typography -->
+  <text x="164" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.02em" fill="#F8FAFC">Engineering SOP Kit</text>
+  <text x="164" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#94A3B8">Reviewable, Test-First, Traceable AI Software Engineering</text>
+
+  <circle cx="169" cy="134" r="3.5" fill="#34D399" />
+  <text x="181" y="138" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="0.06em" fill="#60A5FA">7 SKILLS  &#183;  6 ISOLATED REVIEWERS  &#183;  11 TEMPLATES  &#183;  AGENTSKILLS.IO</text>
+</svg>

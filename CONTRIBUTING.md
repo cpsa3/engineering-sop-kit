@@ -18,10 +18,17 @@
 ## 提交前必跑校验
 
 ```bash
-bash -n scripts/install-links.sh scripts/validate-kit.sh
+bash -n scripts/install-links.sh scripts/validate-kit.sh scripts/mr-audit-preflight.sh
 ./scripts/validate-kit.sh
 ./scripts/install-links.sh --tool all --mode both --dry-run
 ./scripts/install-links.sh --tool all --mode both --uninstall --dry-run
 ```
 
-如果改动涉及版本号升级，请确保 `.claude-plugin/plugin.json`、`.codex-plugin/plugin.json`、`.cursor-plugin/plugin.json` 中的 `"version"` 完全一致，并在 `CHANGELOG.md` 顶部补充对应的 `## [<version>] - YYYY-MM-DD` 章节。
+## 发版与跨端同步规范（Maintainer Checklist）
+
+每次升级 `engineering-sop-kit` 并发布新版本时，须按以下 4 步收口：
+
+1. 同步递增 `.claude-plugin/plugin.json`、`.codex-plugin/plugin.json` 与 `.cursor-plugin/plugin.json` 中的 `"version"`；
+2. 在 [`CHANGELOG.md`](./CHANGELOG.md) 顶部追加对应 `## [<version>] - YYYY-MM-DD` Release Note（写清 `Why / Added / Changed / Sync & Compatibility`）；
+3. 运行 `./scripts/validate-kit.sh` 验证清单版本、CHANGELOG 章节与全部规则/路径无误；
+4. 运行 `./scripts/install-links.sh --tool all --mode both --force` 同步各端挂载与 `~/.claude/CLAUDE.md` 内联受控块。
