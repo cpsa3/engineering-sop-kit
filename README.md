@@ -46,9 +46,7 @@
 
 ## 实际效果预览
 
-<p align="center">
-  <img src="./docs/assets/demo-highlight.gif" alt="Engineering SOP Kit 15 秒核心流程高光演示" width="100%" />
-</p>
+https://github.com/user-attachments/assets/26f9aa8a-d455-48f6-a488-493868eca2ee
 
 <details>
 <summary>展开查看：样例 1 · 日常需求单门禁（<code>Express-Track</code> 收到“四要素阶段收口卡”后才允许动手）</summary>
@@ -233,11 +231,10 @@ engineering-sop-kit/
 ├── AGENTS.md                       # 跨工具通用七条工程红线（含只读先诊、真实探针、文档与收口契约）
 ├── rules/AGENTS.md                 # Antigravity 插件与 Claude Code 全局受控规则块
 ├── docs/                           # 面向人类团队与开源用户的实战文档（不注入 AI 全局规则）
-│   ├── assets/                     # 明暗自适应矢量视觉资产与 15s 演示动图
+│   ├── assets/                     # 明暗自适应矢量视觉资产
 │   │   ├── banner-{light,dark}.svg
 │   │   ├── workflow-{light,dark}.svg
-│   │   ├── architecture-{light,dark}.svg
-│   │   └── demo-highlight.gif
+│   │   └── architecture-{light,dark}.svg
 │   ├── user-guide.md               # 完整实战使用手册（安装自检 / 老仓接入 / 五大场景剧本 / FAQ）
 │   └── team-rollout.md             # 团队推广与工程治理指南（四周渐进路线图 / 内网托管 / 启动公告模板）
 ├── skills/                         # 7 个开放标准模块化 Skill（含 agents/openai.yaml）
