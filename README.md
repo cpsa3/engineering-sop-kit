@@ -11,7 +11,7 @@
 <p><em>Turn ad-hoc AI coding into a reviewable, test-first, traceable engineering loop — built on <a href="https://agentskills.io">agentskills.io</a>.</em></p>
 
 <p>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/release-v1.2.0-blue.svg" alt="Release v1.2.0" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/release-v1.2.1-blue.svg" alt="Release v1.2.1" /></a>
   <a href="https://github.com/cpsa3/engineering-sop-kit/actions/workflows/validate.yml"><img src="https://github.com/cpsa3/engineering-sop-kit/actions/workflows/validate.yml/badge.svg" alt="Validate Kit" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" /></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standard-agentskills.io-purple.svg" alt="agentskills.io" /></a>
@@ -46,8 +46,12 @@
 
 ## 实际效果预览
 
-<details open>
-<summary>样例 1 · 日常需求单门禁（<code>Express-Track</code> 收到“四要素阶段收口卡”后才允许动手）</summary>
+<p align="center">
+  <img src="./docs/assets/demo-highlight.gif" alt="Engineering SOP Kit 15 秒核心流程高光演示" width="100%" />
+</p>
+
+<details>
+<summary>展开查看：样例 1 · 日常需求单门禁（<code>Express-Track</code> 收到“四要素阶段收口卡”后才允许动手）</summary>
 
 ```text
 👤 开发者：基于现有用户网关新增「按时间导出审计日志 CSV」接口与按钮，走 Express-Track 评估。
@@ -61,8 +65,8 @@
 
 </details>
 
-<details open>
-<summary>样例 2 · 零接入上线前 MR 审计（<code>Gatekeeper</code> 在无配置老仓一键输出四维准入裁决）</summary>
+<details>
+<summary>展开查看：样例 2 · 零接入上线前 MR 审计（<code>Gatekeeper</code> 在无配置老仓一键输出四维准入裁决）</summary>
 
 ```text
 👤 评审者：用 sop-mr-release-audit 深审 feature/billing-sync 对比 main，并核验这份 PR 改动说明。
@@ -216,20 +220,24 @@ claude --plugin-dir "$(pwd)"
 ```text
 engineering-sop-kit/
 ├── plugin.json                     # Antigravity 原生插件清单
-├── .claude-plugin/plugin.json      # Claude Code 插件清单 (version: 1.2.0)
-├── .codex-plugin/plugin.json       # OpenAI Codex CLI 插件清单 (version: 1.2.0)
-├── .cursor-plugin/plugin.json      # Cursor 插件清单 (version: 1.2.0)
-├── .github/workflows/validate.yml  # GitHub Actions 自动化结构与脚本校验 CI
+├── .claude-plugin/plugin.json      # Claude Code 插件清单 (version: 1.2.1)
+├── .codex-plugin/plugin.json       # OpenAI Codex CLI 插件清单 (version: 1.2.1)
+├── .cursor-plugin/plugin.json      # Cursor 插件清单 (version: 1.2.1)
+├── .github/
+│   ├── ISSUE_TEMPLATE/             # GitHub Bug 与提案表单模板
+│   ├── PULL_REQUEST_TEMPLATE.md    # 中文 PR 提交与自检清单模板
+│   └── workflows/validate.yml      # GitHub Actions 自动化结构与脚本校验 CI
 ├── CHANGELOG.md                    # 演进 Release Note（与清单 version 强绑定）
 ├── CONTRIBUTING.md                 # 贡献指南、提交校验与发版维护清单
 ├── LICENSE                         # MIT 开源协议
 ├── AGENTS.md                       # 跨工具通用七条工程红线（含只读先诊、真实探针、文档与收口契约）
 ├── rules/AGENTS.md                 # Antigravity 插件与 Claude Code 全局受控规则块
 ├── docs/                           # 面向人类团队与开源用户的实战文档（不注入 AI 全局规则）
-│   ├── assets/                     # 明暗自适应矢量视觉资产（Banner / 工作流 / 架构图）
+│   ├── assets/                     # 明暗自适应矢量视觉资产与 15s 演示动图
 │   │   ├── banner-{light,dark}.svg
 │   │   ├── workflow-{light,dark}.svg
-│   │   └── architecture-{light,dark}.svg
+│   │   ├── architecture-{light,dark}.svg
+│   │   └── demo-highlight.gif
 │   ├── user-guide.md               # 完整实战使用手册（安装自检 / 老仓接入 / 五大场景剧本 / FAQ）
 │   └── team-rollout.md             # 团队推广与工程治理指南（四周渐进路线图 / 内网托管 / 启动公告模板）
 ├── skills/                         # 7 个开放标准模块化 Skill（含 agents/openai.yaml）

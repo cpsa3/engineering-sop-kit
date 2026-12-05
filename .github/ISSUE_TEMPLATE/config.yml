@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 实战使用手册（User Guide）
+    url: https://github.com/cpsa3/engineering-sop-kit/blob/main/docs/user-guide.md
+    about: 安装模式选择、老仓 60 秒接入、5 大实战剧本与高频 FAQ
+  - name: 团队推广与治理指南（Team Rollout）
+    url: https://github.com/cpsa3/engineering-sop-kit/blob/main/docs/team-rollout.md
+    about: 四周渐进落地路线图、分层治理与群启动公告模板

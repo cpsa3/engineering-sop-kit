@@ -5,6 +5,27 @@
 
 ---
 
+## [1.2.1] - 2026-12-05
+
+### Why
+
+完善开源仓库首页视觉呈现、社区协作模板与 CI 自动预检闭环，使 `main` 分支与最新发布标签保持一致。
+
+### Added
+
+- `docs/assets/workflow-{light,dark}.svg` 与 `docs/assets/architecture-{light,dark}.svg`：Excalidraw 风格手绘深浅双模流程图与孤立审校架构图。
+- `docs/assets/demo-highlight.gif`：15 秒核心闭环动图并嵌入 [README.md](./README.md) 首屏展示。
+- `.github/ISSUE_TEMPLATE/{bug_report,feature_request,config}.yml` 与 `.github/PULL_REQUEST_TEMPLATE.md`：标准化 GitHub Issue 表单与中文 PR 自检模板。
+
+### Changed
+
+- `.github/workflows/validate.yml`：启用 `fetch-depth: 2` 并新增 `mr-audit-preflight.sh` 冒烟校验步骤。
+- [README.md](./README.md)：收拢示例报告折叠展示、更新版本徽章与目录树说明至 `1.2.1`。
+
+### Sync & Compatibility
+
+- 同步升级 `.claude-plugin/plugin.json`、`.codex-plugin/plugin.json` 与 `.cursor-plugin/plugin.json` 清单版本至 `1.2.1`；向下兼容，运行 `./scripts/install-links.sh --tool all --mode both --force` 即可刷新本地挂载。
+
 ## [1.2.0] - 2026-12-03
 
 ### Why（演进背景与解决痛点）

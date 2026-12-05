@@ -1,0 +1,41 @@
+name: 功能建议与规则优化（Feature Request）
+description: 提议新增 AI 宿主适配壳、审阅检查项、通用工程模板或使用文档增强
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 提案类型
+      options:
+        - 新增或改进 AI 宿主适配壳
+        - 审阅清单（reviewers/）高信噪比增强
+        - 通用模板（templates/）体验优化
+        - 使用手册 / 样例（docs/ 或 examples/）补全
+        - 预检 / 校验脚本增强
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的研发痛点
+      placeholder: 描述你在真实项目协作或 AI 编程中遇到的反复性问题
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议改动方案
+      placeholder: |
+        - 希望新增或调整哪个 Skill / 审阅人 / 模板
+        - 为什么它适用于跨技术栈团队（而非单一私有项目）
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: 通用性与上下文开销自检
+      options:
+        - label: 该提案不包含任何特定公司或私域业务术语
+          required: true
+        - label: 优先通过按需 Skill / 模板实现，不显著膨胀全局常驻规则上下文

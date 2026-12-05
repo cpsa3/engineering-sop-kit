@@ -1,0 +1,59 @@
+name: 问题反馈（Bug Report）
+description: 反馈脚本报错、软链挂载异常、Skill 路由偏差或模板渲染问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提交问题反馈！请先确认本地已拉取最新版本并执行过 `./scripts/validate-kit.sh`。
+  - type: dropdown
+    id: host
+    attributes:
+      label: 使用的 AI 编程宿主
+      options:
+        - Google Antigravity / T3 Code
+        - Claude Code
+        - OpenAI Codex CLI
+        - Cursor IDE
+        - 其他 / 多宿主
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 套件版本 / Commit SHA
+      placeholder: 例如：v1.2.0 或 git rev-parse --short HEAD 输出
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统与 Shell
+      placeholder: 例如：macOS 15 (zsh) / Ubuntu 24.04 (bash)
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 挂载模式
+      options:
+        - "--mode both"
+        - "--mode skills"
+        - "--mode plugin / claude --plugin-dir"
+        - 未执行 install-links.sh
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与预期/实际现象
+      placeholder: |
+        1. 执行了什么命令或向 AI 发送了什么触发口令
+        2. 预期结果是什么
+        3. 实际出现了什么异常或错误日志（请剔除敏感信息）
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充上下文（可选）
+      description: 可附上 `./scripts/validate-kit.sh` 或 `./scripts/install-links.sh --dry-run` 的脱敏输出。

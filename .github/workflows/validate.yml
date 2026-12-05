@@ -12,12 +12,19 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Shell syntax check
         run: bash -n scripts/install-links.sh scripts/validate-kit.sh scripts/mr-audit-preflight.sh
 
       - name: Run full kit validation
         run: ./scripts/validate-kit.sh
+
+      - name: Smoke-test MR audit preflight script
+        run: |
+          ./scripts/mr-audit-preflight.sh --help
+          ./scripts/mr-audit-preflight.sh --repo . --base HEAD~1 --head HEAD
 
       - name: Smoke-test install and uninstall dry-run
         run: |
