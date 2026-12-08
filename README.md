@@ -172,6 +172,15 @@ claude --plugin-dir "$(pwd)"
 
 ### 五条设计哲学
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/philosophy-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/philosophy-light.svg" />
+  <img src="./docs/assets/philosophy-light.svg" alt="Engineering SOP Kit 五条设计哲学" width="100%" />
+</picture>
+
+<details>
+<summary>展开查看：五条设计哲学的底层思考与落地机制（可检索 / 复制）</summary>
+
 | 设计原则 | 底层思考 | 在套件中的落地机制 |
 |---|---|---|
 | **1. 契约优先于提示词**<br>*Constraints over Prompts* | 模型推理天然具有概率性，靠“求 AI 小心点”无法保证生产可靠性；必须把要求外化为硬边界 | 编码前冻结 L3 契约与测试矩阵；上游契约用路径指针 ＋ Delta 差异表锁定防漂移 |
@@ -179,6 +188,8 @@ claude --plugin-dir "$(pwd)"
 | **3. 实证交付，绝不隐瞒**<br>*Evidence-Driven, Zero-Hiding* | Mock 全绿不等于线上可用；隐瞒未测项比发现 Bug 更危险 | ATDD 参数化左移 ＋ 双轨验收（隔离 E2E / 实机截屏目检 ＋ 真实探针），凭 Commit SHA 逐条销账 |
 | **4. 流程与爆炸半径成正比**<br>*Proportional Ceremony* | 为小改动套重流程会被团队抛弃；常驻塞满规则会挤占模型推理注意力 | 三轨自适应分流（`Express` / `Fast` / `Full` ＋ 零接入老仓审计）；常驻规则 `< 20` 行，模板与 Skill 按需懒加载 |
 | **5. 人类拍板，错题复利**<br>*Human-on-the-Loop & Flywheel* | 人应把精力花在关键架构取舍上，把重复核对交给机器，让每次踩坑不再重演 | 首屏 **30 秒人类拍板摘要卡**（重报文折叠）；提 PR 前扫描 `git log` 沉淀真坑，优先锁进单测再入错题本 |
+
+</details>
 
 ### 闭环工作流总览（含独立上线审计支线）
 
@@ -251,6 +262,7 @@ engineering-sop-kit/
 ├── docs/                           # 面向人类团队与开源用户的实战文档（不注入 AI 全局规则）
 │   ├── assets/                     # 明暗自适应矢量视觉资产
 │   │   ├── banner-{light,dark}.svg
+│   │   ├── philosophy-{light,dark}.svg
 │   │   ├── workflow-{light,dark}.svg
 │   │   └── architecture-{light,dark}.svg
 │   ├── user-guide.md               # 完整实战使用手册（安装自检 / 老仓接入 / 五大场景剧本 / FAQ）
