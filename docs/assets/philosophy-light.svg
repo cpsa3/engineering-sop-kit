@@ -73,7 +73,7 @@
 <text x="605" y="203" text-anchor="middle" font-family="'Chalkboard SE', 'Hiragino Maru Gothic ProN', 'PingFang SC', 'Comic Sans MS', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">小改动拒套重枷锁</text>
 <line x1="543" y1="220" x2="667" y2="220" stroke="#92400E" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.45" />
 <text x="605" y="246" text-anchor="middle" font-family="'Chalkboard SE', 'Hiragino Maru Gothic ProN', 'PingFang SC', 'Comic Sans MS', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#78350F">三轨自适应分流</text>
-<text x="605" y="268" text-anchor="middle" font-family="'Chalkboard SE', 'Hiragino Maru Gothic ProN', 'PingFang SC', 'Comic Sans MS', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#78350F">常驻路由 < 20 行</text>
+<text x="605" y="268" text-anchor="middle" font-family="'Chalkboard SE', 'Hiragino Maru Gothic ProN', 'PingFang SC', 'Comic Sans MS', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#78350F">常驻路由 &lt; 20 行</text>
 <path d="M 770.0 96.0 Q 769.9 109.0 770.1 119.8" fill="none" stroke="#BE123C" stroke-width="1.65" stroke-linecap="round" /><path d="M 765.7 115.6 L 770.1 122.0 L 774.5 115.6" fill="none" stroke="#BE123C" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="694.0" y="122.0" width="152.0" height="172.0" rx="12.0" fill="#FFE4E6" stroke="none" />
   <path d="M 705.9 121.7 Q 770.2 122.1 834.1 122.2 Q 845.6 122.3 845.4 133.9 Q 845.8 208.1 845.7 281.8 Q 845.5 294.3 833.8 293.6 Q 770.1 293.9 706.2 294.2 Q 694.7 293.7 693.5 282.7 Q 694.7 207.9 694.2 133.8 Q 694.1 121.6 706.7 121.5" fill="none" stroke="#9F1239" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
